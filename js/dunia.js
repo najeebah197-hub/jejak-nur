@@ -4,7 +4,7 @@ const gagal3D = t => { const e = document.createElement('div'); e.id = 'gagal'; 
 let R; try { R = new T.WebGLRenderer({ canvas: $('#c'), antialias: devicePixelRatio < 2, powerPreference: 'high-performance' }); } catch (e) { gagal3D('Peranti ini tidak dapat memaparkan 3D. Kemas kini pelayar (Chrome, Edge atau Safari), atau cuba peranti lain.'); throw e; }
 $('#c').addEventListener('webglcontextlost', e => { e.preventDefault(); gagal3D('Paparan 3D terhenti. Kemajuan awak sudah disimpan. Muat semula halaman.'); });
 R.localClippingEnabled = true; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
-const S = new T.Scene(), cam = new T.PerspectiveCamera(55, 1, .1, 900);
+const S = new T.Scene(), cam = new T.PerspectiveCamera(55, 1, .2, 900);
 const HORIZON = 0xf6a877; S.fog = new T.Fog(HORIZON, 90, 420);
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -70,12 +70,17 @@ const K = (x, z, w, d, h = 6) => solid.push([x + OX - w / 2, x + OX + w / 2, z -
 function tanah(x0, x1, z0, z1, m = M.rumput, jalan = true) {
   B(m, (x0 + x1) / 2, -1, (z0 + z1) / 2, x1 - x0, G + 1, z1 - z0); (jalan ? walk : land).push([x0 + OX, x1 + OX, z0, z1]);
 }
-const lapik = (x0, x1, z0, z1, m = M.jalan, y = .04) => B(m, (x0 + x1) / 2, G - .2, (z0 + z1) / 2, x1 - x0, .2 + y, z1 - z0);
+const LAPIK = []; // lantai yang bertindih dinaikkan 2 cm setiap lapis supaya tidak berkelip
+function lapik(x0, x1, z0, z1, m = M.jalan, y = .04) {
+  const a = x0 + OX, b = x1 + OX; let naik = true;
+  while (naik) { naik = false; for (const q of LAPIK) if (q[4] !== m && a < q[1] && b > q[0] && z0 < q[3] && z1 > q[2] && Math.abs(q[5] - y) < .0195) { y = q[5] + .02; naik = true; } }
+  LAPIK.push([a, b, z0, z1, m, y]); B(m, (x0 + x1) / 2, G - .2, (z0 + z1) / 2, x1 - x0, .2 + y, z1 - z0);
+}
 function titi(x0, x1, z0, z1) { // titian kayu
   const w = x1 - x0, d = z1 - z0; W(x0, x1, z0, z1);
   B(M.kayu, (x0 + x1) / 2, G - .3, (z0 + z1) / 2, w, .22, d);
   const along = w > d, n = Math.floor((along ? w : d) / .8);
-  for (let i = 0; i < n; i++) { const p = (i + .5) * (along ? w : d) / n; along ? B(M.kayu2, x0 + p, G - .1, (z0 + z1) / 2, .66, .1, d) : B(M.kayu2, (x0 + x1) / 2, G - .1, z0 + p, w, .1, .66); }
+  for (let i = 0; i < n; i++) { const p = (i + .5) * (along ? w : d) / n; along ? B(M.kayu2, x0 + p, G - .07, (z0 + z1) / 2, .66, .1, d) : B(M.kayu2, (x0 + x1) / 2, G - .07, z0 + p, w, .1, .66); }
   for (let i = 0; i <= n; i += 5) for (const s of [0, 1]) along ? C(M.batang, x0 + i * w / n, -1, s ? z1 : z0, .13, .13, G + 1.9, 6) : C(M.batang, s ? x1 : x0, -1, z0 + i * d / n, .13, .13, G + 1.9, 6);
 }
 function lampu(x, z) { C(M.gelap, x, G, z, .06, .09, 2.6, 6); add(ball(.24, 8), M.lampu, x, G + 2.75, z); }
