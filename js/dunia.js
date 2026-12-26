@@ -169,7 +169,7 @@ GERAI.forEach((n, i) => {
   const f = i < 4 ? 1 : -1, x = 17 + (i % 4) * 11.5, z = f > 0 ? -37 : -23, c = [M.kuning, M.hijau, M.merah, M.biru][i % 4];
   for (const a of [-3.6, 3.6]) for (const b of [-2, 2]) C(M.kayu, x + a, G, z + b, .11, .11, b * f > 0 ? 3.1 : 3.9, 6);
   for (let k = 0; k < 8; k++) add(box(1, .08, 5.4), k % 2 ? M.putih : c, x - 3.5 + k, G + 3.55, z + f * .3, 0, f * .19);
-  B(M.kayu2, x, G, z + f * 1.6, 7, 1, 1.3); B(c, x, G + .1, z + f * 2.27, 6.6, .75, .05); papan(n, x, G + 2.65, z + f * 2.95, 3.4, .72, f > 0 ? 0 : Math.PI);
+  B(M.kayu2, x, G, z + f * 1.6, 7, 1, 1.3); B(c, x, G + .1, z + f * 2.27, 6.6, .75, .05); papan(n, x, G + 3.42, z + f * 3.12, 3.4, .72, f > 0 ? 0 : Math.PI);
   for (let k = 0; k < 5; k++) { const bx = x - 2.6 + k * 1.3, bz = z + f * 1.6;
     if (n === 'Kain Tenunan' || n === 'Kitab') for (let q = 0; q < 3; q++) B(WARNA[(k + q * 2) % 7], bx, G + 1 + q * .16, bz, .9, .15, .7, q * .1);
     else if (n === 'Songkok') C(k % 2 ? M.gelap : M.ungu, bx, G + 1, bz, .3, .34, .38, 14);
