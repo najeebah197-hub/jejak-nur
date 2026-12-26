@@ -150,19 +150,26 @@ function tunjukSijil(u, m, masa) {
     sn.textContent = kata.join(' '); b.disabled = false; b.textContent = tr('Simpan semula'); };
 }
 // ---------- perjalanan ----------
-const papar = () => { const kl = P.kelas != null, i = P.z > 300 && !kl, z = zonNo(), tr1 = !!trip && trip.jenis !== 'perahu', dl = i || kl; ruang.visible = i; if (BL.g) BL.g.visible = kl; ZON.forEach((o, k) => { if (o) { o.dunia.visible = !dl && !tr1 && k === z; o.cermin.visible = o.dunia.visible && cerminHidup(); } }); for (const k in LT_) LT_[k].visible = tr1 && (k === LATAR[trip.jenis] || k === 'tangga' && trip.jenis === 'kapal' || k === 'titianK' && trip.jenis === 'pesiar'); if (papanArah) papanArah.visible = tr1 && DARAT.includes(trip.jenis); if (!tr1) cam.userData.trip = 0;
+const papar = () => { const kl = P.kelas != null, i = P.z > 300 && !kl, z = zonNo(), tr1 = !!trip && trip.jenis !== 'perahu', dl = i || kl; ruang.visible = i; if (BL.g) BL.g.visible = kl; ZON.forEach((o, k) => { if (o) { o.dunia.visible = !dl && !tr1 && k === z; o.cermin.visible = o.dunia.visible && cerminHidup(); } }); for (const k in LT_) LT_[k].visible = tr1 && (k === trip.lt || k === 'tangga' && trip.jenis === 'kapal' || k === 'titianK' && trip.jenis === 'pesiar'); if (papanArah) papanArah.visible = tr1 && DARAT.includes(trip.jenis); if (!tr1) cam.userData.trip = 0;
   air.visible = langit.visible = !dl; air.position.x = tr1 ? XT : z * 1000; hemi.intensity = kl ? 1.55 : i ? 1 : 1.7; sun.intensity = kl ? .3 : i ? .25 : 2.7; letakKend(); };
 function letakKend() { parkir = null; for (const k in KD) if (!trip) KD[k].g.visible = false; const z = zonNo(); if (trip || P.kelas != null || P.z > 300 || z >= NU) return; const k = kend(P.kend), m = MULA[z], x = z * 1000 + m[2], q = z === 3 ? 0 : 1; k.g.visible = true; k.g.position.set(x, G - (RODA2.includes(P.kend) ? 0 : YB), m[3]); k.g.rotation.set(0, q * Math.PI / 2, 0); if (k.pintu) k.pintu.rotation.y = 0; const a = k.pj / 2 + .5, b = P.kend === 'bas' ? 1.8 : P.kend === 'kereta' ? 1.4 : .6; parkir = q ? [x, m[3], a, b] : [x, m[3], b, a]; }
 function tirai(f) { sibuk = true; $('#tirai').classList.add('on'); setTimeout(() => { f(); P.v = 0; papar(); $('#tirai').classList.remove('on'); sibuk = false; hud(); }, 480); }
 const pergi = (x, z, y, h = 0) => tirai(() => Object.assign(P, { x, z, h, r: y + Math.PI, mode: 'jalan' }, yaw = y, {}));
 function keZon(z, id) { masukZon(z); P.kelas = null; lepasZon(z); const m = z < NU ? MULA[z] : MULA5; Object.assign(P, { x: z * 1000 + m[0], z: m[1], h: 0, r: Math.PI, mode: 'jalan', bx: 6, bz: -9.5, br: Math.PI }); yaw = 0; pitch = .24; if (id === 'ayer') { Object.assign(P, { x: 0, z: 23, r: 0, bx: 7.5, bz: 23 }); yaw = Math.PI; } tukarWatak(); }
-const NAIKT = { kereta: 'Naik kereta', bas: 'Naik bas', basikal: 'Naik basikal', motor: 'Naik motosikal', pesiar: 'Naik kapal pesiar', kapal: 'Naik kapal terbang', perahu: 'Naik perahu', bot: 'Naik motorboat' };
+const NAIKT = { kereta: 'Naik kereta', bas: 'Naik bas', basikal: 'Naik basikal', motor: 'Naik motosikal', pesiar: 'Naik kapal pesiar', kapal: 'Naik kapal terbang', perahu: 'Naik perahu', bot: 'Naik motorboat', keretapi: 'Naik kereta api' };
 const naikBot = (dari, id) => id === 'sat' && typeof dari === 'string' || dari === 'sat' && ['ripad', 'suam', 'sash', 'stahb'].includes(id); // Temburong dan kawasan Bandar dihubungkan oleh motorboat
+function caraNaik(id) { // kenderaan yang boleh dipilih dari tempat sekarang
+  const z = typeof id === 'number' ? id : zonSek(id), dari = zonNo(), kini = dari < NU ? tempatKini() : dari, jauh = z => negZ(z) !== 'bn';
+  if (jauh(z) || jauh(dari)) return [z, dari].every(q => ['bn', 'my', 'au'].includes(negZ(q))) ? ['kapal', 'keretapi', 'pesiar'] : ['kapal'];
+  if (z >= NU) return ['kereta', 'bas', 'basikal', 'motor', 'pesiar']; if (dari === 0 && z === 0) return ['perahu'];
+  if (kini === 'mib' && id === 'merimbun' || kini === 'merimbun' && id === 'mib') return ['basikal', 'motor'];
+  return ['kereta', 'bas', 'motor', ...naikBot(kini, id) ? ['bot'] : []];
+}
 function pergiKe(id) { // id sekolah, 'ayer', atau nombor zon universiti
-  const uni = typeof id === 'number', u = uni ? UNI[id - NU] : sek(id), z = uni ? id : zonSek(id), dari = zonNo(), kini = dari < NU ? tempatKini() : dari, nm = () => uni ? namaU(u) : tr(u.tempat), sampai = () => keZon(z, id), jauh = z => z >= NU && !UNI[z - NU].lokal;
+  const uni = typeof id === 'number', u = uni ? UNI[id - NU] : sek(id), z = uni ? id : zonSek(id), dari = zonNo(), nm = () => uni ? namaU(u) : tr(u.tempat), sampai = () => keZon(z, id), cr = caraNaik(id);
   const mula = j => () => { tutup(); if (DARAT.includes(j)) P.kend = j; mulaTrip(j, nm(), sampai, j === 'perahu' && id === 'stahb'); }, N = j => [tr(NAIKT[j]), mula(j)];
   const duaP = j => () => { tutup(); P.kend = j; mulaTrip(j, tr('STA HB'), () => { keZon(0); setTimeout(() => mulaTrip('perahu', nm(), sampai), 60); }); };
-  const b = jauh(z) || jauh(dari) ? [N('kapal')] : uni ? ['kereta', 'bas', 'basikal', 'motor', 'pesiar'].map(N) : dari === 0 && z === 0 ? [N('perahu')] : (kini === 'mib' && id === 'merimbun') || (kini === 'merimbun' && id === 'mib') ? [N('basikal')] : id === 'ayer' ? [BT('Naik kereta, kemudian perahu', duaP('kereta')), BT('Naik bas, kemudian perahu', duaP('bas'))] : [N('kereta'), N('bas'), ...naikBot(kini, id) ? [N('bot')] : []];
+  const b = id === 'ayer' && cr[0] === 'kereta' ? cr.map(j => BT(NAIKT[j] + ', kemudian perahu', duaP(j))) : cr.map(N);
   panel(tr('Pergi ke {0}', uni ? penuhU(u) : tr(u.tempat)), tr(DOA_NAIK[0]), [...b, BT('Belum lagi', tutup)], [DOA_NAIK[1], tr(DOA_NAIK[2])]);
 }
 const isi = (a, b, f) => panel(tr(a[0]), tr(a[1]), [BT(b, () => { tutup(); f(); }), BT('Belum lagi', tutup)], [a[2], tr(a[3])]);
