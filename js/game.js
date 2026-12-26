@@ -156,12 +156,13 @@ function letakKend() { parkir = null; for (const k in KD) if (!trip) KD[k].g.vis
 function tirai(f) { sibuk = true; $('#tirai').classList.add('on'); setTimeout(() => { f(); P.v = 0; papar(); $('#tirai').classList.remove('on'); sibuk = false; hud(); }, 480); }
 const pergi = (x, z, y, h = 0) => tirai(() => Object.assign(P, { x, z, h, r: y + Math.PI, mode: 'jalan' }, yaw = y, {}));
 function keZon(z, id) { masukZon(z); P.kelas = null; lepasZon(z); const m = z < NU ? MULA[z] : MULA5; Object.assign(P, { x: z * 1000 + m[0], z: m[1], h: 0, r: Math.PI, mode: 'jalan', bx: 6, bz: -9.5, br: Math.PI }); yaw = 0; pitch = .24; if (id === 'ayer') { Object.assign(P, { x: 0, z: 23, r: 0, bx: 7.5, bz: 23 }); yaw = Math.PI; } tukarWatak(); }
-const NAIKT = { kereta: 'Naik kereta', bas: 'Naik bas', basikal: 'Naik basikal', motor: 'Naik motosikal', pesiar: 'Naik kapal pesiar', kapal: 'Naik kapal terbang', perahu: 'Naik perahu' };
+const NAIKT = { kereta: 'Naik kereta', bas: 'Naik bas', basikal: 'Naik basikal', motor: 'Naik motosikal', pesiar: 'Naik kapal pesiar', kapal: 'Naik kapal terbang', perahu: 'Naik perahu', bot: 'Naik motorboat' };
+const naikBot = (dari, id) => id === 'sat' && typeof dari === 'string' || dari === 'sat' && ['ripad', 'suam', 'sash', 'stahb'].includes(id); // Temburong dan kawasan Bandar dihubungkan oleh motorboat
 function pergiKe(id) { // id sekolah, 'ayer', atau nombor zon universiti
   const uni = typeof id === 'number', u = uni ? UNI[id - NU] : sek(id), z = uni ? id : zonSek(id), dari = zonNo(), kini = dari < NU ? tempatKini() : dari, nm = () => uni ? namaU(u) : tr(u.tempat), sampai = () => keZon(z, id), jauh = z => z >= NU && !UNI[z - NU].lokal;
   const mula = j => () => { tutup(); if (DARAT.includes(j)) P.kend = j; mulaTrip(j, nm(), sampai, j === 'perahu' && id === 'stahb'); }, N = j => [tr(NAIKT[j]), mula(j)];
   const duaP = j => () => { tutup(); P.kend = j; mulaTrip(j, tr('STA HB'), () => { keZon(0); setTimeout(() => mulaTrip('perahu', nm(), sampai), 60); }); };
-  const b = jauh(z) || jauh(dari) ? [N('kapal')] : uni ? ['kereta', 'bas', 'basikal', 'motor', 'pesiar'].map(N) : dari === 0 && z === 0 ? [N('perahu')] : (kini === 'mib' && id === 'merimbun') || (kini === 'merimbun' && id === 'mib') ? [N('basikal')] : id === 'ayer' ? [BT('Naik kereta, kemudian perahu', duaP('kereta')), BT('Naik bas, kemudian perahu', duaP('bas'))] : [N('kereta'), N('bas')];
+  const b = jauh(z) || jauh(dari) ? [N('kapal')] : uni ? ['kereta', 'bas', 'basikal', 'motor', 'pesiar'].map(N) : dari === 0 && z === 0 ? [N('perahu')] : (kini === 'mib' && id === 'merimbun') || (kini === 'merimbun' && id === 'mib') ? [N('basikal')] : id === 'ayer' ? [BT('Naik kereta, kemudian perahu', duaP('kereta')), BT('Naik bas, kemudian perahu', duaP('bas'))] : [N('kereta'), N('bas'), ...naikBot(kini, id) ? [N('bot')] : []];
   panel(tr('Pergi ke {0}', uni ? penuhU(u) : tr(u.tempat)), tr(DOA_NAIK[0]), [...b, BT('Belum lagi', tutup)], [DOA_NAIK[1], tr(DOA_NAIK[2])]);
 }
 const isi = (a, b, f) => panel(tr(a[0]), tr(a[1]), [BT(b, () => { tutup(); f(); }), BT('Belum lagi', tutup)], [a[2], tr(a[3])]);
