@@ -13,7 +13,7 @@ ST.tulis('jejaknur-id', TL.id);
 let giliran = ST.baca('jejaknur-giliran', []), kelompok = ST.baca('jejaknur-kelompok', null), hantarT, sedangH = false;
 const LOG = ST.baca('jejaknur-log', []);
 function catat(r) { // r: rekod jawapan atau keputusan ujian
-  const x = { u: uid(), t: Date.now(), nama: P.nama || 'Tanpa nama', id: TL.id, ...r }; LOG.push(x); if (LOG.length > 600) LOG.splice(0, LOG.length - 600); ST.tulis('jejaknur-log', LOG);
+  const x = { u: uid(), t: Date.now(), nama: P.nama || 'Tanpa nama', id: TL.id, topik: bmS(DATA.topik?.nama) || 'Topik asal', ...r }; LOG.push(x); if (LOG.length > 600) LOG.splice(0, LOG.length - 600); ST.tulis('jejaknur-log', LOG);
   if (GAS) { giliran.push(x); ST.tulis('jejaknur-giliran', giliran); jadual(4000); }
 }
 const jadual = ms => { clearTimeout(hantarT); hantarT = setTimeout(hantar, ms); };

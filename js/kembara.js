@@ -44,14 +44,13 @@ function kampus(id, u) {
   B(M.merah, 0, G, -31, 24, .9, 10); B(M.emas, 0, G + .72, -25.95, 24.1, .16, .06); for (let i = 0; i < 3; i++) B(M.merah, 0, G, -25.7 + i * .5, 4, .72 - i * .24, .5);
   B(M.biru, 0, G + .9, -35.6, 20, 7.4, .4); for (const s of [-1, 1]) { B(M.emas, s * 10, G + .9, -35.5, .4, 7.8, .5); C(M.hijau, s * 9, G + .9, -27, .5, .35, .7, 10); add(ball(.75, 8), M.daun, s * 9, G + 2.1, -27); } papan('Majlis Konvokesyen', 0, G + 6.4, -35.3, 13, 1.5, 0); K(0, -31, 24.6, 10.8, 1); K(0, -35.6, 20, 1, 8);
   C(M.putih, 3.2, G + .9, -31.5, .5, .6, 1.1, 12);
-  // hadirin (statik, dicantum)
-  for (let r = 0; r < 4; r++) for (let k = 0; k < 6; k++) for (const s of [-1, 1]) if (k % 6 < 5) { const x = s * (3.4 + k * 1.7), z = -20 + r * 3.4, w = (k + r) % 2, c = WARNA[(k * 2 + r + (s > 0)) % 7]; B(M.kayu, x, G, z, .9, .5, .9); B(M.kayu, x, G + .5, z + .42, .9, .9, .08);
-    add(lathe([[.4, 0], [.34, .25], [.27, .85], [.1, .98]], 10), c, x, G + .5, z); add(ball(.2, 10), M.batang, x, G + 1.68, z); w ? add(new T.SphereGeometry(.25, 10, 8), M.putih, x, G + 1.7, z + .05) : C(M.hitam, x, G + 1.76, z, .2, .22, .18, 12); }
+  // kerusi hadirin; orangnya diletakkan oleh hadirin() dalam watak.js
+  for (const [x, z] of KERUSI) { B(M.kayu, x, G + .18, z + .1, .74, .1, .52); B(M.kayu, x, G + .18, z + .38, .74, .72, .07); for (const s of [-.32, .32]) for (const q of [-.12, .36]) B(M.gelap, x + s, G, z + q, .06, .2, .06); }
   for (const s of [-1, 1]) K(s * 6.8, -14.9, 9, 12, 1);
 }
 // ---------- senarai zon ----------
 const UNI = [ // universiti Level 5. lokal: dalam negeri, boleh dicapai dengan kenderaan darat atau kapal pesiar
-  { id: 'kupu', lokal: 1, nama: { bm: 'KUPU SB', bi: 'KUPU SB', ba: 'كلية سري بكاوان الجامعية' }, penuh: { bm: 'Kolej Universiti Perguruan Ugama Seri Begawan (KUPU SB)', bi: 'Seri Begawan Religious Teachers University College (KUPU SB)', ba: 'كلية سري بكاوان الجامعية لإعداد معلمي الدين' } },
+  { id: 'kupu', lokal: 1, nama: { bm: 'KUPU SB', bi: 'KUPU SB', ba: 'كوليج يونيبرسيتي ڤرݢوروان اݢام سري بݢاون' }, penuh: { bm: 'Kolej Universiti Perguruan Ugama Seri Begawan (KUPU SB)', bi: 'Seri Begawan Religious Teachers University College (KUPU SB)', ba: 'كوليج يونيبرسيتي ڤرݢوروان اݢام سري بݢاون' } },
   { id: 'ubd', lokal: 1, nama: { bm: 'UBD', bi: 'UBD', ba: 'جامعة بروناي دار السلام' }, penuh: { bm: 'Universiti Brunei Darussalam (UBD)', bi: 'Universiti Brunei Darussalam (UBD)', ba: 'جامعة بروناي دار السلام' } },
   { id: 'unissa', lokal: 1, nama: { bm: 'UNISSA', bi: 'UNISSA', ba: 'جامعة السلطان الشريف علي الإسلامية' }, penuh: { bm: 'Universiti Islam Sultan Sharif Ali (UNISSA)', bi: 'Sultan Sharif Ali Islamic University (UNISSA)', ba: 'جامعة السلطان الشريف علي الإسلامية' } },
   { id: 'azhar', nama: { bm: 'Universiti Al-Azhar', bi: 'Al-Azhar University', ba: 'جامعة الأزهر' }, negara: { bm: 'Mesir', bi: 'Egypt', ba: 'مصر' } },
