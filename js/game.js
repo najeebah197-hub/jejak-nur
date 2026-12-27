@@ -264,9 +264,27 @@ function lukis(now) {
 const saiz = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 68 : 55; cam.updateProjectionMatrix(); }; addEventListener('resize', saiz); saiz();
 // ---------- skrin mula ----------
 const GAMBAR = {}, NAMAW = i => tr(i[0] === 'l' ? 'Lelaki, kolar {0}' : 'Perempuan, hujung lengan {0}', tr(['ungu', 'biru', 'kelabu', 'perang'][i[1]]));
+// Pilihan watak: kad 3D yang boleh dileret. Kad di tengah ialah watak yang dipilih; senarai bersambung semula ke awal.
+const PW = { k: Object.keys(WATAK), kad: [], pos: 0, tuju: 0, g: 0 }, bakiW = (a, n) => ((a % n) + n) % n, arahW = () => document.documentElement.dir === 'rtl' ? -1 : 1, WARNA_K = ['#b9a2ec', '#f7a9bd', '#6fb2ee', '#8fd3f0', '#f2c063', '#7fd0b0', '#e9a27c', '#f3cf7a'];
+function letakPW() { const n = PW.k.length; PW.kad.forEach((b, i) => { const d = bakiW(i - PW.pos + n / 2, n) - n / 2, j = Math.abs(d), x = d * arahW(), t = Math.max(-1, Math.min(1, x)); b.style.visibility = j < 2.4 ? '' : 'hidden'; b.style.transform = `translate3d(${x * 82}%,${Math.min(j, 2) * 8}px,${-j * 150}px) rotateY(${t * -26}deg)`; b.style.zIndex = 10 - Math.round(j * 3); b.style.opacity = Math.max(0, Math.min(1, 2.4 - j)); }); }
+function larianPW() { const b = PW.tuju - PW.pos; if (Math.abs(b) < .004 || matchMedia('(prefers-reduced-motion: reduce)').matches) { PW.pos = PW.tuju = bakiW(PW.tuju, PW.k.length); PW.g = PW.w = 0; return letakPW(); } const w = performance.now(), dt = Math.min(.25, (w - (PW.w || w - 16)) / 1000); PW.w = w; PW.pos += b * (1 - Math.exp(-dt * 10)); letakPW(); PW.g = requestAnimationFrame(larianPW); }
+function tandaPW() { const n = PW.k.length, i = bakiW(Math.round(PW.tuju), n); PW.kad.forEach((b, k) => { b.setAttribute('aria-checked', k === i); b.tabIndex = k === i ? 0 : -1; }); $('#noW').textContent = `${i + 1} / ${n}`; $('#namaW').textContent = NAMAW(PW.k[i]); return PW.k[i]; }
+function pilihPW(t) { PW.tuju = Math.round(t); const j = tandaPW(); if (j !== P.jantina) { P.jantina = j; tukarWatak(); simpan(); } if (!PW.g) PW.g = requestAnimationFrame(larianPW); }
+function kePW(i) { const n = PW.k.length; pilihPW(Math.round(PW.tuju) + bakiW(i - Math.round(PW.tuju) + n / 2, n) - n / 2); }
+function binaPW() {
+  if (!PW.kad.length) { PW.kad = PW.k.map((j, i) => { const b = el('button'), g = el('img'); g.alt = ''; g.draggable = false; b.type = 'button'; b.setAttribute('role', 'radio'); b.style.setProperty('--w', WARNA_K[i]); b.append(g); b.onclick = () => kePW(i); return b; }); $('#watak').replaceChildren(...PW.kad); }
+  PW.kad.forEach((b, i) => { const g = b.firstChild; if (GAMBAR[PW.k[i]] && !g.src) g.src = GAMBAR[PW.k[i]]; b.setAttribute('aria-label', NAMAW(PW.k[i])); });
+  if (PW.k[bakiW(Math.round(PW.tuju), PW.k.length)] !== P.jantina) { cancelAnimationFrame(PW.g); PW.g = 0; PW.pos = PW.tuju = PW.k.indexOf(P.jantina); } tandaPW(); letakPW();
+}
+{ const w = $('#watak'); let h = null, seret = false; const lepas = e => { if (!h || e.pointerId !== h.id) return; const q = h; h = null; w.classList.remove('seret'); if (!seret) return; const d = PW.pos - q.pos; pilihPW(Math.abs(d) > .1 && Math.abs(d) < .5 ? Math.round(q.pos) + Math.sign(d) : PW.pos); };
+  w.onpointerdown = e => { if (e.button) return; seret = false; h = { x: e.clientX, pos: PW.pos, id: e.pointerId }; };
+  w.onpointermove = e => { if (!h || e.pointerId !== h.id) return; const dx = e.clientX - h.x; if (!seret) { if (Math.abs(dx) < 7) return; seret = true; w.setPointerCapture(e.pointerId); w.classList.add('seret'); cancelAnimationFrame(PW.g); PW.g = 0; h.pos = PW.pos; } PW.pos = h.pos - dx * arahW() / (PW.kad[0].offsetWidth * .82); letakPW(); };
+  w.onpointerup = w.onpointercancel = lepas; w.addEventListener('click', e => { if (seret) { e.preventDefault(); e.stopPropagation(); seret = false; } }, true);
+  w.onkeydown = e => { const d = { ArrowRight: arahW(), ArrowLeft: -arahW(), ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); pilihPW(PW.tuju + d); PW.kad[bakiW(PW.tuju, PW.k.length)].focus({ preventScroll: true }); };
+  $('#wSblm').onclick = () => pilihPW(PW.tuju - 1); $('#wSlps').onclick = () => pilihPW(PW.tuju + 1); }
 let langkahM = 1; // skrin mula: 1 pilih bahasa, 2 pilih watak dan nama. Bahasa dikunci sebaik sahaja pelajar mula bermain (P.kunci)
 function segar() {
-  $('#watak').replaceChildren(...Object.keys(WATAK).map(j => { const b = el('button'), g = el('img'); g.src = GAMBAR[j]; g.alt = ''; b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', NAMAW(j)); b.setAttribute('aria-checked', P.jantina === j); b.append(g); b.onclick = () => { P.jantina = j; tukarWatak(); simpan(); segar(); }; return b; }));
+  binaPW();
   pilihBahasa($('#bhs0'), 2, () => { langkahM = 2; segar(); $('#mula').scrollTop = 0; bukaArahan(); }); for (const b of $('#bhs0').children) b.removeAttribute('aria-pressed'); const L2 = P.kunci || langkahM === 2; $('#pilihB').hidden = L2; $('#butir').hidden = !L2; $('#tukarB').hidden = $('#notaB').hidden = P.kunci; $('#bahasaB').textContent = BHS.find(b => b[0] === BH)[2]; if (document.activeElement !== $('#namaP')) $('#namaP').value = P.nama; if (document.activeElement !== $('#kodP')) $('#kodP').value = TL.kod; tukarWatak(); hud(); $('#main').disabled = false; $('#main').textContent = tr(P.dapat.length ? 'Sambung kembara' : 'Mula kembara'); $('#baru').hidden = !P.kunci && !P.dapat.length && !P.nama;
 }
 const bukaArahan = () => { $('#arahanL').srcset = `gambar/arahan-${BH}-lebar.png`; $('#arahanG').src = `gambar/arahan-${BH}.png`; $('#arahan').showModal(); $('#arahan').scrollTop = 0; }; $('#cara').onclick = bukaArahan;
@@ -285,4 +303,4 @@ function bukaTetapan() {
 }
 $('#set').onclick = () => { if (sibuk) return; kunci.clear(); bukaTetapan(); }; $('#set0').onclick = bukaTetapan;
 PENDENGAR.push(() => { FOTO = {}; if (!siapMula) return; segar(); if (P.kelas != null) lukisPapanP(); if ($('#tetap').open) bukaTetapan(); lukisSembang(); statusT(); });
-mukaSiap.then(() => { for (const j in WATAK) { const o = insan(WATAK[j]); o.rotation.y = .28; for (let i = 0; i < 40; i++) gerak(o, .05, 0); GAMBAR[j] = potret(o, 200, 330, .97, 4.5); } siapMula = true; pakaiBahasa(); papar(); requestAnimationFrame(lukis); });
+mukaSiap.then(() => { for (const j in WATAK) { const o = insan(WATAK[j]); o.rotation.y = .28; for (let i = 0; i < 40; i++) gerak(o, .05, 0); GAMBAR[j] = potret(o, 400, 660, .97, 4.5); } siapMula = true; pakaiBahasa(); papar(); requestAnimationFrame(lukis); });

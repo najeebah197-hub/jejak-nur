@@ -10,6 +10,7 @@ const KAMUS = {
   'Terima kasih': ['Thank you', 'شكرًا'], Pelajar: ['Student', 'طالب'], Penduduk: ['Local resident', 'من أهل المكان'],
   // skrin mula
   'Kembara ilmu dari sekolah Arab hingga ke pentas graduasi': ['A journey of knowledge from Arabic school to the graduation stage', 'رحلة علم من المدرسة العربية إلى منصة التخرج'],
+  'Leret untuk pilih watak': ['Swipe to choose', 'اسحب لاختيار الشخصية'], 'Watak sebelumnya': ['Previous character', 'الشخصية السابقة'], 'Watak seterusnya': ['Next character', 'الشخصية التالية'],
   'Pilih watak': ['Choose a character', 'اختر الشخصية'], 'Nama penuh': ['Full name', 'الاسم الكامل'], 'Seperti dalam sijil': ['As it will appear on the certificate', 'كما سيظهر في الشهادة'], 'Kod kelas': ['Class code', 'رمز الصف'], 'Daripada cikgu': ['From your teacher', 'من معلمك'], Bahasa: ['Language', 'اللغة'],
   'Memuatkan…': ['Loading…', 'جارٍ التحميل…'], 'Mula kembara': ['Start the journey', 'ابدأ الرحلة'], 'Sambung kembara': ['Continue the journey', 'تابع الرحلة'], 'Pelajar lain': ['Another student', 'طالب آخر'], 'Ruang guru': ['Teacher room', 'ركن المعلم'],
   'Tekan sekali lagi untuk padam kemajuan pada peranti ini': ['Press again to erase the progress on this device', 'اضغط مرة أخرى لمسح التقدم من هذا الجهاز'],

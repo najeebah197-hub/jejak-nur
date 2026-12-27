@@ -98,7 +98,7 @@ function gerak(o, dt, v = 0, aksi) {
   u.k -= dt; if (u.k < 0) u.k = 2 + Math.random() * 4; u.mk.material = u.bm[u.k < .13 ? 1 : 0]; u.mk.visible = true;
 }
 const AK = [0xb79be0, 0x2f6fd0, 0x4d6799, 0x7a4a2c], WATAK = {}; // empat pelajar lelaki dan empat pelajar perempuan, seperti lukisan rujukan
-AK.forEach((a, i) => { WATAK['l' + i] = { muka: 'l' + i, baju: 0xffffff, aksen: a, bawah: 0x8b929e, lencana: 1 }; WATAK['p' + i] = { w: 1, muka: 'p' + i, baju: 0xffffff, aksen: i === 2 ? 0x959ba6 : a, bawah: 0x8b929e, tudung: 0xf7f9ff, lencana: 1 }; });
+AK.forEach((a, i) => { WATAK['l' + i] = { muka: 'l' + i, baju: 0xffffff, aksen: i === 2 ? 0x959ba6 : a, bawah: 0x8b929e, lencana: 1 }; WATAK['p' + i] = { w: 1, muka: 'p' + i, baju: 0xffffff, aksen: i === 2 ? 0x959ba6 : a, bawah: 0x8b929e, tudung: 0xf7f9ff, lencana: 1 }; });
 const SONGKET = { biru: 4, merah: 5, hijau: 6 };
 // guru lelaki: baju cara Melayu dan songkok; guru perempuan: baju kurung dan tudung
 const guruL = (i, baju, sinjang, corakB) => ({ muka: 'm' + i, baju, bawah: baju, sinjang: SONGKET[sinjang], corakB, tanda: 1 }), guruP = (i, baju, tudung, x = {}) => ({ w: 1, muka: 'w' + i, baju, bawah: baju, tudung, tanda: 1, ...x });
