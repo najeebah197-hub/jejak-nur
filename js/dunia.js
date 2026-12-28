@@ -14,19 +14,21 @@ const M = {
   putih: L(0xfff1dc), krim: L(0xe9cfa6), emas: new T.MeshPhongMaterial({ color: 0xf09c0c, specular: 0xffe9a0, shininess: 60, emissive: 0x6b3c00 }),
   kaca: L(0xffb648, { emissive: 0xff9a2e, emissiveIntensity: .95, side: T.DoubleSide }), gelap: L(0x3a2418), kayu: L(0x8a5a36), kayu2: L(0xa8754a),
   rumput: L(0x5f8f3f), daun: L(0x2f7a45, { side: T.DoubleSide }), rimba: L(0x2c6350, { flatShading: true }), batang: L(0x7d6048), batu: L(0xcdb999), jalan: L(0xdcb98c),
-  bata: L(0xb0563c), bumbung: L(0xa8432f), biru: L(0x2f7f96), kuning: L(0xf4c542), hijau: L(0x1f7a55), merah: L(0xc4382e), ungu: L(0x7a4a8c), marmar: L(0xf3e8d6), kelabu: L(0x8d8478), pasir: L(0xf0cf94), aspal: L(0x6d6a72), hitam: L(0x1b1a22), jakaranda: L(0x9a6fd0, { flatShading: true }), kacaBiru: new T.MeshPhongMaterial({ color: 0x4d8fa8, specular: 0xffc9a0, shininess: 80, emissive: 0x5a3a20 }), lampu: new T.MeshBasicMaterial({ color: new T.Color(0xffd48a).multiplyScalar(3.2) }), rimbun: L(0x2c6350),
+  bata: L(0xb0563c), bumbung: L(0xa8432f), biru: L(0x2f7f96), kuning: L(0xf4c542), hijau: L(0x1f7a55), merah: L(0xc4382e), ungu: L(0x7a4a8c), marmar: L(0xf3e8d6), kelabu: L(0x8d8478), pasir: L(0xf0cf94), aspal: L(0x6d6a72), hitam: L(0x1b1a22), jakaranda: L(0x9a6fd0, { flatShading: true }), kacaBiru: new T.MeshPhongMaterial({ color: 0x4d8fa8, specular: 0xffc9a0, shininess: 80, emissive: 0x5a3a20 }), lampu: new T.MeshBasicMaterial({ color: new T.Color(0xffd48a).multiplyScalar(3.2) }), pokokD: new T.MeshLambertMaterial({ map: GRF.tDaun, alphaTest: .38, side: T.DoubleSide, vertexColors: true, userData: { daun: 1 } }), hutan: new T.MeshLambertMaterial({ map: GRF.tDaun, alphaTest: .32, side: T.DoubleSide, vertexColors: true, color: 0xa8c0a0, userData: { daun: 1 } }), bungaU: new T.MeshLambertMaterial({ map: GRF.tKelopak, alphaTest: .32, side: T.DoubleSide, vertexColors: true, userData: { daun: 1 } }),
 };
 // ---------- bina statik: semua bentuk dicantum ikut bahan supaya laju ----------
 let bucket; const luar = new Map(), dalam = new Map(); bucket = luar;
 const O = new T.Object3D();
 function add(g, m, x, y, z, ry = 0, rx = 0, rz = 0, s = 1) {
+  if ((m === M.rimba || m === M.jakaranda || m === M.hijau) && g.type === 'IcosahedronGeometry' && g.parameters.radius < 14) { s *= g.parameters.radius; g = GRF.silara(rnd); m = m === M.jakaranda ? M.bungaU : M.hutan; } // bola daun lama diganti silara bertopeng alfa
   O.position.set(x + OX, y, z); O.rotation.set(rx, ry, rz); O.scale.setScalar(s); O.updateMatrix();
   const h = (g.index ? g.toNonIndexed() : g.clone()).applyMatrix4(O.matrix);
   if (!bucket.has(m)) bucket.set(m, []); bucket.get(m).push(h);
 }
 // Bahan biasa dicantum menjadi satu bahan berwarna bucu, dan dibahagi ikut petak supaya yang di luar pandangan tidak dilukis.
 const WBK = [new T.MeshLambertMaterial({ vertexColors: true }), new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })], polos = m => m.isMeshLambertMaterial && !m.map && !m.transparent && !m.alphaTest && !m.emissive.getHex(), PTK = 70, kotak = new T.Box3(), kv = new T.Vector3();
-function bake(b) {
+function bake(b, tumbuh = true) {
+  if (tumbuh) for (const [m, gs] of b) for (const q of gs) { kotak.setFromBufferAttribute(q.attributes.position); GRF.daftar(kotak, m === M.rumput); }
   const grp = new T.Group(), petak = new Map();
   for (const [m, gs] of b) if (polos(m)) for (const q of gs) {
     if (m.flatShading) q.computeVertexNormals(); kotak.setFromBufferAttribute(q.attributes.position); const besar = kotak.getSize(kv).x > PTK * 1.5 || kv.z > PTK * 1.5; kotak.getCenter(kv);
@@ -40,7 +42,7 @@ function bake(b) {
   for (const [m, gs] of b) {
     if (polos(m)) continue;
     const g = new T.BufferGeometry();
-    for (const [a, n] of [['position', 3], ['normal', 3], ['uv', 2]]) {
+    for (const [a, n] of [['position', 3], ['normal', 3], ['uv', 2], ...(m.vertexColors ? [['color', 3]] : [])]) {
       const out = new Float32Array(gs.reduce((t, q) => t + q.attributes[a].array.length, 0)); let i = 0;
       for (const q of gs) { out.set(q.attributes[a].array, i); i += q.attributes[a].array.length; }
       g.setAttribute(a, new T.BufferAttribute(out, n));
@@ -83,7 +85,7 @@ function titi(x0, x1, z0, z1) { // titian kayu
   for (let i = 0; i < n; i++) { const p = (i + .5) * (along ? w : d) / n; along ? B(M.kayu2, x0 + p, G - .07, (z0 + z1) / 2, .66, .1, d) : B(M.kayu2, (x0 + x1) / 2, G - .07, z0 + p, w, .1, .66); }
   for (let i = 0; i <= n; i += 5) for (const s of [0, 1]) along ? C(M.batang, x0 + i * w / n, -1, s ? z1 : z0, .13, .13, G + 1.9, 6) : C(M.batang, s ? x1 : x0, -1, z0 + i * d / n, .13, .13, G + 1.9, 6);
 }
-const TIANG = GRF.model('tiang'), KACAT = GRF.model('kacaT'), RIMBUN = GRF.model('rimbun'); // model Blender
+const TIANG = GRF.model('tiang'), KACAT = GRF.model('kacaT'), FRAKTAL = [1, 2].map(i => [GRF.model('pokok' + i), GRF.model('kad' + i)]); // model Blender
 function lampu(x, z) { add(TIANG, M.gelap, x, G, z); add(KACAT, M.lampu, x, G, z); }
 const DAUN = GRF.model('daun').rotateY(Math.PI);
 function kelapa(x, z, s = 1) {
@@ -92,7 +94,7 @@ function kelapa(x, z, s = 1) {
   for (let i = 0; i < 9; i++) add(DAUN, M.daun, px, G + h, pz, i * .7 + a, i % 2 ? .25 : -.15, 0, s);
   for (let i = 0; i < 3; i++) add(ball(.2, 6), M.kayu, px + Math.cos(i * 2) * .25, G + h - .2, pz + Math.sin(i * 2) * .25);
 }
-function pokok(x, z, s = 1) { C(M.batang, x, G, z, .22 * s, .32 * s, 2.4 * s, 7); for (let i = 0; i < 4; i++) add(RIMBUN, M.rimbun, x + (rnd() - .5) * 2 * s, G + (2.8 + rnd() * 1.6) * s, z + (rnd() - .5) * 2 * s, i * 1.7 + x, 0, 0, s); K(x, z, .7, .7, 2); }
+function pokok(x, z, s = 1) { const a = rnd() * 6.3, [b, d] = FRAKTAL[rnd() < .5 ? 0 : 1]; for (let i = 0; i < 10; i++) rnd(); add(b, M.batang, x, G, z, a, 0, 0, s * .95); add(d, M.pokokD, x, G, z, a, 0, 0, s * .95); K(x, z, .7, .7, 2); }
 function papan(teks, x, y, z, w, h, ry) { // papan tanda
   const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * h / w); const k = c.getContext('2d');
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
@@ -300,46 +302,30 @@ const IZ = 600; bucket = dalam; {
   add(archG(5, 7.4), M.emas, 0, G, IZ + 23.7, Math.PI); add(archG(4.4, 7), M.kayu, 0, G, IZ + 23.65, Math.PI); B(M.emas, 0, G, IZ + 23.62, .08, 6.6, .05);
   W(-17.2, 17.2, IZ - 22.6, IZ + 22.8);
 }
-const ruang = bake(dalam); ruang.visible = false; S.add(ruang);
+const ruang = bake(dalam); ruang.visible = false; S.add(ruang); ruang.add(GRF.sinar([-20, -12, -4, 4, 12, 20].map(z => [-17.6, G + 5.6, IZ + z]), 2.6, 5, 15));
 
 // ---------- langit, cahaya, air ----------
-const langit = new T.Mesh(new T.SphereGeometry(700, 32, 32), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false,
-  vertexShader: 'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: `varying vec3 d;void main(){vec3 n=normalize(d);float h=abs(n.y);vec3 c=mix(vec3(.985,.66,.45),vec3(.86,.47,.50),smoothstep(0.,.16,h));c=mix(c,vec3(.36,.36,.62),smoothstep(.12,.42,h));c=mix(c,vec3(.11,.17,.40),smoothstep(.35,.95,h));
-  vec3 q=vec3(n.x,h,n.z);float s=max(dot(q,normalize(vec3(-.62,.13,-.6))),0.);c+=vec3(1.,.62,.25)*(pow(s,12.)*.35+pow(s,500.)*1.2);
-  float cl=sin(n.x*9.+sin(h*40.)*.6)*sin(n.z*7.+h*60.);c+=vec3(.32,.14,.06)*smoothstep(.35,1.,cl)*smoothstep(.02,.1,h)*smoothstep(.36,.14,h);
-  vec3 m=normalize(vec3(.3,.42,-.75));float a=length(q-m),b=length(q-normalize(m+vec3(.014,.009,0.)));c=mix(c,vec3(1.,.96,.82),smoothstep(.034,.031,a)*smoothstep(.029,.032,b));c=pow(c,vec3(2.2));c=mix(vec3(dot(c,vec3(.21,.72,.07))),c,1.2)*.95+vec3(4.,2.,.6)*pow(s,1400.);gl_FragColor=vec4(c,1.);
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-  }` })); S.add(langit);
+const langit = new T.Mesh(new T.SphereGeometry(700, 32, 32), GRF.langit()); S.add(langit);
 const hemi = new T.HemisphereLight(0xb9b4e8, 0xb8764a, 1.7), sun = new T.DirectionalLight(0xffc489, 2.7); S.add(hemi, sun, sun.target);
 sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -48, right: 48, top: 48, bottom: -48, near: 1, far: 220 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .06; R.shadowMap.autoUpdate = false;
 // ---------- mutu paparan: 0 paling ringan, 3 paling cantik. Automatik mengukur kelancaran sebenar semasa bermain ----------
-const BYG = new T.MeshBasicMaterial({ color: 0x1a120a, transparent: true, opacity: .3, depthWrite: false }), bayangG = new T.CircleGeometry(.36, 18).rotateX(-Math.PI / 2); // bayang ringkas apabila bayang sebenar dimatikan
-const MUTU = { pilih: 'auto', t: matchMedia('(pointer:coarse)').matches || (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4 ? 2 : 3, had: 3, n: 0, jum: 0, elok: 0, bingkai: 0 }; try { const m = JSON.parse(localStorage.getItem('jejaknur-mutu')); if (m && ['auto', 'tinggi', 'sederhana', 'ringan'].includes(m.pilih)) MUTU.pilih = m.pilih; if (m?.t >= 0 && m.t <= 3) MUTU.t = m.t; } catch {}
+const BYG = new T.MeshBasicMaterial({ color: 0x140c08, transparent: true, opacity: .6, depthWrite: false, map: (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d'), g = k.createRadialGradient(32, 32, 4, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.45, 'rgba(255,255,255,.62)'); g.addColorStop(1, 'rgba(255,255,255,0)'); k.fillStyle = g; k.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); })() }), bayangG = new T.CircleGeometry(.5, 20).rotateX(-Math.PI / 2); // bayang sentuh: gelap di tapak kaki, pudar ke tepi. Lebih nipis apabila bayang matahari dihidupkan
+const MUTU = { pilih: 'auto', t: matchMedia('(pointer:coarse)').matches || (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4 ? 2 : 3, had: 4, n: 0, jum: 0, elok: 0, bingkai: 0 }; try { const m = JSON.parse(localStorage.getItem('jejaknur-mutu')); if (m && ['auto', 'ultra', 'tinggi', 'sederhana', 'ringan'].includes(m.pilih)) MUTU.pilih = m.pilih; if (m?.t >= 0 && m.t <= 4) MUTU.t = m.t; } catch {}
+const HAD = () => matchMedia('(pointer:coarse)').matches ? 3 : 4; MUTU.had = HAD(); // telefon: automatik setakat Tinggi
 const cerminHidup = () => false, // digantikan oleh pantulan satah sebenar dalam grafik.js
-  jarakN = () => [38, 50, 75, 110][MUTU.t];
+  jarakN = () => [38, 50, 75, 110, 110][MUTU.t];
 function pakaiMutu(t) {
-  MUTU.t = t; MUTU.n = MUTU.jum = MUTU.elok = 0; R.setPixelRatio(Math.min(devicePixelRatio, [.75, 1, 1.25, 1.5][t])); const by = t >= 2, sz = t === 3 ? 2048 : 1024; sun.castShadow = by; BYG.visible = !by; if (sun.shadow.mapSize.x !== sz) { sun.shadow.mapSize.set(sz, sz); sun.shadow.map?.dispose(); sun.shadow.map = null; } R.shadowMap.needsUpdate = true;
+  MUTU.t = t; MUTU.n = MUTU.jum = MUTU.elok = 0; MUTU.langkau = 5; R.setPixelRatio(Math.min(devicePixelRatio, [.75, 1, 1.25, 1.5, 1.5][t])); const by = t >= 2, sz = t >= 3 ? 2048 : 1024; sun.castShadow = by; BYG.opacity = by ? .42 : .62; if (sun.shadow.mapSize.x !== sz) { sun.shadow.mapSize.set(sz, sz); sun.shadow.map?.dispose(); sun.shadow.map = null; } R.shadowMap.needsUpdate = true;
   for (const m of GRF.bahan) m.needsUpdate = true; GRF.lepas?.();
-  S.fog.far = [230, 300, 420, 420][t]; S.fog.near = [60, 75, 90, 90][t]; try { localStorage.setItem('jejaknur-mutu', JSON.stringify({ pilih: MUTU.pilih, t })); } catch {} if (typeof saiz === 'function') { saiz(); papar(); }
+  S.fog.far = [230, 300, 420, 420, 420][t]; S.fog.near = [60, 75, 90, 90, 90][t]; try { localStorage.setItem('jejaknur-mutu', JSON.stringify({ pilih: MUTU.pilih, t })); } catch {} if (typeof saiz === 'function') { saiz(); papar(); }
 }
-const pilihMutu = p => { MUTU.pilih = p; MUTU.had = 3; pakaiMutu({ tinggi: 3, sederhana: 2, ringan: 1 }[p] ?? MUTU.t); };
+const pilihMutu = p => { MUTU.pilih = p; MUTU.had = HAD(); pakaiMutu({ ultra: 4, tinggi: 3, sederhana: 2, ringan: 1 }[p] ?? MUTU.t); };
 function ukurMutu(rl) { // dipanggil setiap bingkai semasa bermain
-  R.shadowMap.needsUpdate = MUTU.t === 3 || ++MUTU.bingkai % 2 === 0; if (MUTU.pilih !== 'auto' || rl > .5 || document.hidden) return; MUTU.jum += rl; if (++MUTU.n < 80) return; const p = MUTU.jum / MUTU.n; MUTU.n = MUTU.jum = 0;
-  if (p > 1 / 34 && MUTU.t > 0) { MUTU.had = MUTU.t - 1; pakaiMutu(MUTU.t - 1); } else if (p < 1 / 54 && MUTU.t < MUTU.had) { if (++MUTU.elok >= 5) pakaiMutu(MUTU.t + 1); } else MUTU.elok = 0;
+  R.shadowMap.needsUpdate = MUTU.t >= 3 || ++MUTU.bingkai % 2 === 0; if (MUTU.pilih !== 'auto' || document.hidden || rl > 3) return; if (MUTU.langkau > 0) { MUTU.langkau--; return; } MUTU.jum += Math.min(rl, .25); MUTU.n++; if (MUTU.n < 80 && !(MUTU.jum > 1.6 && MUTU.n >= 4 && MUTU.jum / MUTU.n > 1 / 30)) return; // peranti perlahan dikesan dalam kira-kira 2 saat
+  const p = MUTU.jum / MUTU.n; MUTU.n = MUTU.jum = 0;
+  if (p > 1 / 34 && MUTU.t > 0) { const t = Math.max(0, MUTU.t - (p > 1 / 14 ? 2 : 1)); MUTU.had = t; pakaiMutu(t); } else if (p < 1 / 54 && MUTU.t < HAD() && (MUTU.t < MUTU.had || (MUTU.cuba ?? 0) < 2)) { if (++MUTU.elok >= (MUTU.t < MUTU.had ? 5 : 20)) { if (MUTU.t >= MUTU.had) { MUTU.cuba = (MUTU.cuba ?? 0) + 1; MUTU.had = MUTU.t + 1; } pakaiMutu(MUTU.t + 1); } } // jika lancar lama, cuba naik semula (paling banyak dua kali) else MUTU.elok = 0;
 }
-pakaiMutu(MUTU.pilih === 'auto' ? MUTU.t : { tinggi: 3, sederhana: 2, ringan: 1 }[MUTU.pilih]);
+pakaiMutu(MUTU.pilih === 'auto' ? MUTU.t : { ultra: 4, tinggi: 3, sederhana: 2, ringan: 1 }[MUTU.pilih]);
 const lm = [-12, 10].map(z => { const p = new T.PointLight(0xffc27a, 260, 44, 1.7); p.position.set(0, G + 6, IZ + z); ruang.add(p); return p; });
-const air = new T.Mesh(new T.PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2), new T.ShaderMaterial({ transparent: true, uniforms: { t: { value: 0 }, tP: { value: null }, mP: { value: new T.Matrix4() }, adaP: { value: 0 } },
-  vertexShader: 'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
-  fragmentShader: `varying vec3 w;uniform float t;uniform sampler2D tP;uniform mat4 mP;uniform float adaP;void main(){vec2 p=w.xz;float D=distance(w,cameraPosition),f=exp(-D*.012);
-  vec2 g=vec2(cos(p.x*.9+p.y*.4+t*1.1)+.7*cos(p.x*2.3-p.y*1.1-t*1.7),1.4*cos(p.y*1.7+p.x*.3+t*1.4)+.8*cos(p.y*3.9-p.x*.8+t*2.1));vec3 n=normalize(vec3(g.x*.045*f,1.,g.y*.06*f)),v=normalize(cameraPosition-w);
-  float fr=pow(1.-max(dot(n,v),0.),2.5);vec3 c=mix(vec3(.04,.27,.32),vec3(.80,.50,.42),fr*.75);float s=pow(max(dot(reflect(-v,n),normalize(vec3(-.62,.2,-.6))),0.),90.);c+=vec3(1.,.75,.4)*s;
-  float cr=smoothstep(1.5,2.1,g.y+g.x*.3)*f;c+=cr*.13;float a=mix(.88,.42,fr)+s*.5+cr*.12;c=pow(c,vec3(2.2));
-  if(adaP>.5){vec4 q=mP*vec4(w,1.);vec3 r=texture2D(tP,clamp(q.xy/q.w+n.xz*vec2(.22,.42)*(.3+.7*f),.002,.998)).rgb;float F=.06+.94*pow(1.-max(v.y,0.),3.2);c=mix(vec3(.006,.06,.062)+vec3(.0,.025,.025)*max(g.y,0.)*f,r,clamp(F,0.,.92))+vec3(3.,1.7,.7)*s+cr*.05;a=.97;}
-  gl_FragColor=vec4(c,min(a,1.));
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-  }` })); S.add(air); siapGrafik(R, S, air);
+const air = GRF.air(); S.add(air); siapGrafik(R, S, air, sun);
 
