@@ -28,7 +28,7 @@ const HALAMAN = `<!DOCTYPE html>
 <dialog id="editor" lang="ms" dir="ltr"></dialog>
 <script type="application/json" id="data">/*DATA*/</script>
 <script src="js/three.min.js"></script>
-<script src="js/config.js"></script><script src="js/bahasa.js"></script><script src="js/dunia.js"></script><script src="js/muka.js"></script><script src="js/watak.js"></script><script src="js/orang.js"></script><script src="js/sekolah.js"></script><script src="js/kembara.js"></script><script src="js/templat.js"></script><script src="js/talian.js"></script><script src="js/perjalanan.js"></script><script src="js/peta.js"></script><script src="js/game.js"></script><script src="js/guru.js"></script>
+<script src="js/config.js"></script><script src="js/bahasa.js"></script><script src="js/model.js"></script><script src="js/grafik.js"></script><script src="js/dunia.js"></script><script src="js/muka.js"></script><script src="js/watak.js"></script><script src="js/orang.js"></script><script src="js/sekolah.js"></script><script src="js/kembara.js"></script><script src="js/templat.js"></script><script src="js/talian.js"></script><script src="js/perjalanan.js"></script><script src="js/peta.js"></script><script src="js/game.js"></script><script src="js/guru.js"></script>
 </body></html>
 `;
 const binaHalaman = d => HALAMAN.replace('/*DATA*/', () => JSON.stringify(d).replace(/</g, '\\u003c'));
