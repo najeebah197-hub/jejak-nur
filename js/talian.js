@@ -50,7 +50,7 @@ function terima(j) {
   for (const m of j.mesej || []) if (m.t > TL.akhir) { TL.akhir = m.t; TL.mesej.push(m); const k = TL.rakan.get(m.id); if (k) { k.kata = m.x; k.kt = 7; } if (m.id !== TL.id && !$('#sembang').open) { TL.baru++; TL.nb++; TL.notis = m; } } if (TL.mesej.length > 60) TL.mesej.splice(0, TL.mesej.length - 60);
   if (j.mesej?.length || j.rakan) lukisSembang();
 }
-const buangRakan = k => { if (k.o) { S.remove(k.o); k.o = null; } };
+const buangRakan = k => { if (k.o) { S.remove(k.o); k.o = k.pr = null; } };
 const cv3 = new T.Vector3();
 function tagKe(e, x, y, z) { cv3.set(x, y, z).project(cam); const ok = cv3.z < 1 && Math.abs(cv3.x) < 1.1 && Math.abs(cv3.y) < 1.1; e.style.display = ok ? '' : 'none'; if (ok) e.style.transform = `translate(${(cv3.x + 1) / 2 * innerWidth}px,${(1 - cv3.y) / 2 * innerHeight}px) translate(-50%,-100%)`; }
 const buatTag = nama => { const e = el('div', null, 'tag'); e.append(el('span'), el('b', nama)); e.firstChild.hidden = true; $('#tag').append(e); return e; };
@@ -59,7 +59,7 @@ function lukisRakan(dt) {
   semakNotis(); const zr = zonR(); for (const k of TL.rakan.values()) {
     if (k.j.length) { const a = k.j[0]; if (!k.p || k.p[0] !== a[0] || Math.hypot(a[1] - k.p[1], a[2] - k.p[2]) > 30) k.p = [...a]; const lj = k.j.length > 5 ? 1.5 : 1, d = Math.hypot(a[1] - k.p[1], a[2] - k.p[2]); k.q = (k.q || 0) + dt * lj; const f = Math.min(1, dt * lj / Math.max(dt, 1 - k.q + dt)); k.v = d * f / Math.max(dt, .001); k.p[1] += (a[1] - k.p[1]) * f; k.p[2] += (a[2] - k.p[2]) * f; k.r = d > .15 ? Math.atan2(a[1] - k.p[1], a[2] - k.p[2]) : a[3]; k.p[4] = a[4]; k.p[5] = a[5]; if (k.q >= 1) { k.q = 0; k.j.shift(); } } else k.v = 0;
     const nampak = k.p && k.p[0] === zr && !majlis && !trip; if (!nampak) { if (k.o) k.o.visible = false; if (k.tag) k.tag.style.display = 'none'; continue; }
-    if (!k.o) { k.o = insan(WATAK[k.w] || WATAK.l0); k.o.rotation.y = k.r || 0; S.add(k.o); k.sm = 0; } if (!k.tag) k.tag = buatTag(k.nama); k.o.visible = true; const y = k.p[4] ? .35 : G + (k.p[5] || 0); k.o.position.set(k.p[1], y, k.p[2]); k.pw = putar(k.pw || 0, sudut((k.r || 0) - k.o.rotation.y), dt); k.o.rotation.y += k.pw * dt; k.sm += ((k.v || 0) - k.sm) * Math.min(1, dt * 6); k.tab -= dt; k.kt -= dt; gerak(k.o, dt, k.p[4] ? 0 : Math.min(11, k.sm), k.p[4] ? 'duduk' : k.tab > 0 ? 'tabik' : undefined); kataTag(k.tag, k.kt > 0 ? tr(k.kata) : ''); tagKe(k.tag, k.p[1], y + 2.15, k.p[2]);
+    if (!k.o) { k.o = insan(WATAK[k.w] || WATAK.l0); k.o.rotation.y = k.r || 0; S.add(k.o); k.sm = 0; } if (!k.tag) k.tag = buatTag(k.nama); k.o.visible = true; const y = k.p[4] ? .35 : G + (k.p[5] || 0); k.o.position.set(k.p[1], y, k.p[2]); k.pw = putar(k.pw || 0, sudut((k.r || 0) - k.o.rotation.y), dt); k.o.rotation.y += k.pw * dt; if (k.p[4] && !k.pr) { k.pr = new T.Group(); binaPerahu(k.pr); k.pr.position.y = -.35; k.o.add(k.pr); } if (k.pr) { k.pr.visible = !!k.p[4]; if (k.p[4]) hidupPerahu(k.pr, dt, k.v || 0); } k.sm += ((k.v || 0) - k.sm) * Math.min(1, dt * 6); k.tab -= dt; k.kt -= dt; gerak(k.o, dt, k.p[4] ? 0 : Math.min(11, k.sm), k.p[4] ? 'perahu' : k.tab > 0 ? 'tabik' : undefined); kataTag(k.tag, k.kt > 0 ? tr(k.kata) : ''); tagKe(k.tag, k.p[1], y + 2.15, k.p[2]);
   }
 }
 // ---------- sembang ----------
