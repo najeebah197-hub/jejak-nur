@@ -45,7 +45,7 @@ function kampus(id, u) {
   for (const x of [-62, -50, 26, 38, 50, 62]) if (id === 'unsw') { C(M.batang, x, G, -8, .3, .45, 4, 7); for (let i = 0; i < 5; i++) add(new T.IcosahedronGeometry(1.9, 1), M.jakaranda, x + (rnd() - .5) * 4, G + 5 + rnd() * 1.6, -8 + (rnd() - .5) * 4); K(x, -8, 1, 1, 3); } else kelapa(x, -8 + rnd() * 6, 1.1);
   if (!pasir) for (const x of [-60, -46, 46, 60]) pokok(x, -40, 1.5); for (const z of [12, 2]) for (const s of [-1, 1]) lampu(s * 4.8, z);
   // pentas konvokesyen
-  B(M.merah, 0, G, -31, 24, .9, 10); B(M.emas, 0, G + .72, -25.95, 24.1, .16, .06); for (let i = 0; i < 3; i++) B(M.merah, 0, G, -25.7 + i * .5, 4, .72 - i * .24, .5);
+  B(M.merah, 0, G, -31, 24, .9, 10); B(M.emas, 0, G + .72, -25.95, 24.1, .16, .06); for (let i = 1; i < TGP.n; i++) { const z = TGP.z - TGP.d * (i - .5); B(M.merah, 0, G, z, 4, TGP.t * i, TGP.d); B(M.emas, 0, G + TGP.t * i - .035, z + TGP.d / 2 + .004, 4, .035, .012); }
   B(M.biru, 0, G + .9, -35.6, 20, 7.4, .4); for (const s of [-1, 1]) { B(M.emas, s * 10, G + .9, -35.5, .4, 7.8, .5); C(M.hijau, s * 9, G + .9, -27, .5, .35, .7, 10); add(ball(.75, 8), M.daun, s * 9, G + 2.1, -27); } papan('Majlis Konvokesyen', 0, G + 6.4, -35.3, 13, 1.5, 0); K(0, -31, 24.6, 10.8, 1); K(0, -35.6, 20, 1, 8);
   C(M.putih, 3.2, G + .9, -31.5, .5, .6, 1.1, 12);
   // kerusi hadirin; orangnya diletakkan oleh hadirin() dalam watak.js
@@ -94,10 +94,14 @@ const basikalS = (x, z) => { for (const s of [-.5, .5]) add(new T.TorusGeometry(
 function dewanKuliah() { // bangunan kecil di tepi laluan; pintunya membawa ke bilik kuliah
   const x = -30, z = -4; B(M.batu, x, G, z, 17.4, .25, 15.4); B(M.salji, x, G, z, 16, 6, 14); limas(M.biru, x, G + 6.3, z, 18.4, 2.8, 16.4); deretT(M.tingkap, z - 6.4, z - 2, G + 1.2, x + 8.05, 2, 2.6, 1); deretT(M.tingkap, z + 2, z + 6.4, G + 1.2, x + 8.05, 2, 2.6, 1); deretT(M.tingkap, x - 7.4, x + 7.4, G + 1.2, z + 7.05, 6, 2.6); B(M.kayu, x + 8, G, z, .2, 3.4, 2.8); B(M.emas, x + 8.12, G, z, .06, 3.2, .08); B(M.emas, x + 8, G + 3.4, z, .3, .2, 3.4); papan('Bilik Kuliah', x + 8.2, G + 4.6, z, 5, 1, Math.PI / 2); B(M.biru, x + 9.4, G + 3.7, z, 2.8, .16, 4.4); for (const s of [-1, 1]) C(M.salji, x + 10.6, G, z + s * 2, .1, .1, 3.7, 6); K(x, z, 16.8, 14.8, 7); lapik(x + 8, -4, z - 1.8, z + 1.8, M.batu, .06);
 }
+const TGP = { n: 5, t: .18, d: .46, z: -24.16 }; // tangga pentas: bilangan langkah, tinggi dan lebar setiap anak tangga, z kaki tangga
+// mendaki: kaki naik dahulu, kemudian badan melepasi bucu anak tangga. p: kemajuan dalam bilangan langkah; pulangkan [kemajuan ke depan, ketinggian]
+const daki = p => { const k = Math.floor(p), f = p - k, h = x => x * x * (3 - 2 * x); return [k + f * .4 + h(f) * .6, k + h(Math.min(1, f / .48))]; };
 const TINGGI = 21, atas = []; // titian kanopi
 // zon 0-7 ialah sekolah dan tempat lawatan, zon 8 dan seterusnya universiti. Kampong Ayer berkongsi zon 0 dengan STA HB.
 const ZS = ['stahb', 'mib', 'sab', 'sat', 'suam', 'sash', 'ripad', 'merimbun'], NU = ZS.length, zonSek = id => id === 'ayer' ? 0 : ZS.indexOf(id);
 const MULA = [[-64, -16.5, -71, -17], [0, 11, 8, 18.4], [0, 11, 8, 18.4], [0, 6, 6.6, 6.5], [0, 11, 8, 18.4], [0, 11, 8, 18.4], [0, 11, 8, 18.4], [0, 13, 8, 20.4]], MULA5 = [0, 17, 0, 0]; // tempat mula x,z ; kenderaan x,z
 const PB = [-105, 210, -112, 140], PETA = [[-180, 350, -95, 175], PB, PB, [-175, 350, -114, 233], PB, PB, PB, [-105, 210, -106, 140]], PETA5 = PB; // [x0, lebar, z0, tinggi]
-const JETI = [[0, 23, 7.5, 23], [0, -10, 6, -9.5], [115, -9, 121, -8.5], [-135, -9, -129, -8.5]]; // darat x,z ; perahu x,z
+const JETI = [[0, 23, 6.9, 23], [0, -10, 5, -8], [115, -9, 120, -6.5], [-135, -9, -130, -6.5]]; // darat x,z ; perahu x,z. Perahu ditambat selari dengan jeti: 0 Kampong Ayer, 1 STA HB
+const tambat = i => ({ bx: JETI[i][2], bz: JETI[i][3], br: i ? Math.PI : 0 });
 function binaZon(z) { if (ZON[z]) return; bucket = new Map(); tanda = new T.Group(); OX = z * 1000; seed = 11 + z; z < NU ? BINA[z]() : kampus(UNI[z - NU].id, UNI[z - NU]); if (z >= NU) { halaman(0, 8, 13, 14); catat1(z); } OX = 0; ZON[z] = siap(bucket); }
