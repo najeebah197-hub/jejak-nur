@@ -17,7 +17,7 @@ const M = {
   bata: L(0xb0563c), bumbung: L(0xa8432f), biru: L(0x2f7f96), kuning: L(0xf4c542), hijau: L(0x1f7a55), merah: L(0xc4382e), ungu: L(0x7a4a8c), marmar: L(0xf3e8d6), kelabu: L(0x8d8478), pasir: L(0xf0cf94), aspal: L(0x6d6a72), hitam: L(0x1b1a22), jakaranda: L(0x9a6fd0, { flatShading: true }), kacaBiru: new T.MeshPhongMaterial({ color: 0x4d8fa8, specular: 0xffc9a0, shininess: 80, emissive: 0x5a3a20 }), lampu: new T.MeshBasicMaterial({ color: new T.Color(0xffd48a).multiplyScalar(3.2) }), pokokD: new T.MeshLambertMaterial({ map: GRF.tDaun, alphaTest: .38, side: T.DoubleSide, vertexColors: true, userData: { daun: 1 } }), hutan: new T.MeshLambertMaterial({ map: GRF.tDaun, alphaTest: .32, side: T.DoubleSide, vertexColors: true, color: 0xa8c0a0, userData: { daun: 1 } }), bungaU: new T.MeshLambertMaterial({ map: GRF.tKelopak, alphaTest: .32, side: T.DoubleSide, vertexColors: true, userData: { daun: 1 } }),
 };
 // ---------- bina statik: semua bentuk dicantum ikut bahan supaya laju ----------
-let bucket; const luar = new Map(), dalam = new Map(); bucket = luar;
+let bucket; const luar = new Map(); bucket = luar;
 const O = new T.Object3D();
 function add(g, m, x, y, z, ry = 0, rx = 0, rz = 0, s = 1) {
   if ((m === M.rimba || m === M.jakaranda || m === M.hijau) && g.type === 'IcosahedronGeometry' && g.parameters.radius < 14) { s *= g.parameters.radius; g = GRF.silara(rnd); m = m === M.jakaranda ? M.bungaU : M.hutan; } // bola daun lama diganti silara bertopeng alfa
@@ -417,24 +417,8 @@ function siap(b) { // cantum satu zon + pantulannya di air
 const lepasZon = z => { if (TEL) for (const id in HTX) HTX[id].forEach(t => t.dispose()); if (MUTU.tunggu != null) pakaiMutu(MUTU.tunggu); ZON.forEach((o, k) => { if (o && k !== z) for (const g of o.dunia.userData.bakar || []) g.dispose(); }); }; // bebaskan memori GPU zon lain (dan helaian watak pada telefon; dimuatkan semula sendiri apabila diperlukan); hanya geometri binaan, kerana geometri watak dikongsi antara zon
 const ZON = [siap(luar)], dunia = ZON[0].dunia;
 
-// ---------- DALAM MASJID ----------
-const IZ = 600; bucket = dalam; {
-  const kc = document.createElement('canvas'); kc.width = kc.height = 256; const k = kc.getContext('2d');
-  k.fillStyle = '#14584a'; k.fillRect(0, 0, 256, 256); k.fillStyle = '#0c4337'; k.fillRect(0, 0, 256, 34); k.fillStyle = '#e0ac3c'; k.fillRect(0, 34, 256, 5); k.fillRect(0, 0, 256, 4);
-  for (const [r, c] of [[72, '#e0ac3c'], [62, '#1f7a62'], [36, '#e0ac3c'], [28, '#8c2f2a']]) { k.fillStyle = c; for (const q of [0, Math.PI / 4]) { k.save(); k.translate(128, 146); k.rotate(q); k.fillRect(-r * .72, -r * .72, r * 1.44, r * 1.44); k.restore(); } }
-  const t = new T.CanvasTexture(kc); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(12, 16); t.anisotropy = 8;
-  const pg = new T.PlaneGeometry(36, 48); pg.rotateX(-Math.PI / 2); add(pg, L(0xffffff, { map: t }), 0, G, IZ);
-  B(M.krim, 0, G + 11, IZ, 36, .5, 48); for (const s of [-1, 1]) { B(M.marmar, s * 18, G, IZ, .5, 11, 48); B(M.marmar, 0, G, IZ + s * 24, 36, 11, .5); B(M.hijau, s * 17.7, G + 1.2, IZ, .1, .5, 47); B(M.emas, s * 17.7, G + 1.75, IZ, .12, .08, 47); }
-  const lg = (() => { const s = new T.Shape(); s.moveTo(-5, 0); s.lineTo(-5, 5.2); s.lineTo(5, 5.2); s.lineTo(5, 0); const h = new T.Path(); h.moveTo(-4.5, 0); h.quadraticCurveTo(-4.4, 3.2, 0, 4.4); h.quadraticCurveTo(4.4, 3.2, 4.5, 0); s.lineTo(4.5, 0); s.quadraticCurveTo(4.4, 3.2, 0, 4.4); s.quadraticCurveTo(-4.4, 3.2, -4.5, 0); return new T.ExtrudeGeometry(s, { depth: .7, bevelEnabled: false }); })();
-  for (const x of [-10, 10]) for (let z = -20; z <= 20; z += 10) { C(M.putih, x, G, IZ + z, .5, .58, 6, 14); C(M.krim, x, G, IZ + z, .85, .95, .8, 8); C(M.emas, x, G + 5.5, IZ + z, .9, .55, .5, 14); K(x, IZ + z, 1.6, 1.6, 6); if (z < 20) add(lg, M.marmar, x - .35, G + 5.8, IZ + z + 5, Math.PI / 2); }
-  for (const s of [-1, 1]) for (let z = -20; z <= 20; z += 8) win(s * 17.72, G + 2.6, IZ + z, 2.6, 6, -s * Math.PI / 2);
-  for (const z of [-13, 0, 13]) { C(M.emas, 0, G + 7.6, IZ + z, .05, .05, 3.6, 6); for (const [r, y] of [[2.2, 6.6], [1.3, 7.4]]) { add(new T.TorusGeometry(r, .08, 6, 28), M.emas, 0, G + y, IZ + z, 0, Math.PI / 2); for (let i = 0; i < r * 6; i++) { const a = i / Math.floor(r * 6 + .99) * 6.283; add(ball(.17, 8), M.lampu, Math.cos(a) * r, G + y + .2, IZ + z + Math.sin(a) * r); } for (let i = 0; i < 4; i++) add(cyl(.03, .03, r * 1.1, 4), M.emas, Math.cos(i * 1.571) * r / 2, G + y + .45, IZ + z + Math.sin(i * 1.571) * r / 2, -i * 1.571, 0, 1.15); } }
-  const mz = IZ - 23.7; B(M.hijau, 0, G, mz, 9, 8.4, .2); B(M.emas, 0, G + 8.4, mz, 9.4, .25, .4); add(archG(6, 7.6), M.emas, 0, G, mz + .14); add(archG(5.2, 7), M.marmar, 0, G, mz + .18); add(archG(3.8, 5.8), M.kaca, 0, G, mz + .22); add(archG(3.3, 5.4), M.biru, 0, G, mz + .26);
-  for (let i = 0; i < 6; i++) B(M.kayu, 6.4, G, mz + 4 - i * .6, 1.7, .4 + i * .4, .6); for (const s of [-1, 1]) for (const q of [0, 1.8]) C(M.kayu, 6.4 + s * .85, G, mz + .4 + q, .1, .1, 5, 6); add(cyl(.05, 1.5, 1.5, 4), M.hijau, 6.4, G + 5.7, mz + 1.3, Math.PI / 4); dome(6.4, G + 6.3, mz + 1.3, .3); K(6.4, mz + 2.2, 2.2, 4.6, 5);
-  add(archG(5, 7.4), M.emas, 0, G, IZ + 23.7, Math.PI); add(archG(4.4, 7), M.kayu, 0, G, IZ + 23.65, Math.PI); B(M.emas, 0, G, IZ + 23.62, .08, 6.6, .05);
-  W(-17.2, 17.2, IZ - 22.6, IZ + 22.8);
-}
-const ruang = bake(dalam); ruang.visible = false; S.add(ruang); ruang.add(GRF.sinar([-20, -12, -4, 4, 12, 20].map(z => [-17.6, G + 5.6, IZ + z]), 2.6, 5, 15));
+// ---------- DALAM MASJID (binaannya dalam masjid.js) ----------
+const IZ = 600, ruang = new T.Group(); ruang.visible = false; S.add(ruang);
 
 // ---------- langit, cahaya, air ----------
 const langit = new T.Mesh(new T.SphereGeometry(700, 32, 32), GRF.langit()); S.add(langit);
