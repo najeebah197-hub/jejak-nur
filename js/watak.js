@@ -303,24 +303,24 @@ function geoDuduk(id, tg) { // tg: tinggi pinggul dari lantai
   for (const s of [-1, 1]) { const x = s * .094, y = -tg + .062, z = .3; tiub([[-tg + .2, .262, .04, .04], [-tg + .13, .268, .042, .042], [-tg + .07, .272, .046, .046]], 3, x); // buku lali berstoking
     tiub([[y, z - .1, .034, .034], [y + .008, z - .07, .058, .056], [y + .004, z, .066, .056], [y - .006, z + .085, .068, .046], [y - .012, z + .13, .044, .032]], 2, x); tiub([[-tg + .016, z - .105, .05, .014], [-tg + .016, z, .07, .016], [-tg + .016, z + .09, .073, .016], [-tg + .016, z + .142, .046, .014]], 3, x); } // kasut dan tapaknya
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('bhn', new T.Float32BufferAttribute(B, 1)); g.setAttribute('tepi', new T.Float32BufferAttribute(TP, 1)); g.setIndex(I); return GD[kk] = g; }
-const VD = `attribute float bhn,tepi;varying vec3 vK,vN;varying float vT;uniform vec3 kol[3];void main(){mat4 mm=modelMatrix;
+const VD = `attribute float bhn,tepi;varying vec3 vK,vN;varying float vT;varying float vH;uniform vec3 kol[3];void main(){mat4 mm=modelMatrix;
   #ifdef USE_INSTANCING
   mm=modelMatrix*instanceMatrix;
   #endif
-  vK=bhn<.5?kol[0]:bhn<1.5?kol[1]:bhn<2.5?kol[2]:vec3(.95,.92,.87);vT=tepi;vN=mat3(mm)*normal;vec4 mvPosition=viewMatrix*mm*vec4(position+normal*tepi*.012,1.);gl_Position=projectionMatrix*mvPosition;
+  vK=bhn<.5?kol[0]:bhn<1.5?kol[1]:bhn<2.5?kol[2]:vec3(.95,.92,.87);vT=tepi;vH=position.y;vN=mat3(mm)*normal;vec4 mvPosition=viewMatrix*mm*vec4(position+normal*tepi*.012,1.);gl_Position=projectionMatrix*mvPosition;
   #include <fog_vertex>
 }`, FD = `#include <common>
 #include <fog_pars_fragment>
-varying vec3 vK,vN;varying float vT;uniform float songsang,dedah;uniform vec3 cahaya;
+varying vec3 vK,vN;varying float vT;varying float vH;uniform float songsang,dedah,had;uniform vec3 cahaya;
 ${FL.slice(FL.indexOf('vec3 balikACES'), FL.indexOf('void kelopak'))}
-void main(){vec3 c;if(vT>.5){if(gl_FrontFacing)discard;c=vec3(.14,.085,.09);}else{if(!gl_FrontFacing)discard;float l=dot(normalize(vN),normalize(vec3(-.35,.8,.3)));c=vK*(.76+.24*smoothstep(-.12,.16,l));c=mix(c,vec3(1.),.10*smoothstep(.86,.97,l));}
+void main(){if(vH<had)discard;vec3 c;if(vT>.5){if(gl_FrontFacing)discard;c=vec3(.14,.085,.09);}else{if(!gl_FrontFacing)discard;float l=dot(normalize(vN),normalize(vec3(-.35,.8,.3)));c=vK*(.76+.24*smoothstep(-.12,.16,l));c=mix(c,vec3(1.),.10*smoothstep(.86,.97,l));}
   vec3 k=pow(c,vec3(2.2))*cahaya;if(songsang>.5)k=balikACES(min(k*.96,vec3(.86)))/dedah*.6;gl_FragColor=vec4(k,1.);
   #include <colorspace_fragment>
   #include <fog_fragment>
 }`;
-function bahanD(c) { const m = new T.ShaderMaterial({ uniforms: { ...T.UniformsUtils.clone(T.UniformsLib.fog), kol: { value: warnaLap(c) }, cahaya: CAHAYA_W, songsang: { value: 0 }, dedah: { value: 1 } }, vertexShader: '#include <common>\n#include <fog_pars_vertex>\n' + VD, fragmentShader: FD, side: T.DoubleSide, fog: true, toneMapped: false }); return m; }
+function bahanD(c) { const m = new T.ShaderMaterial({ uniforms: { ...T.UniformsUtils.clone(T.UniformsLib.fog), kol: { value: warnaLap(c) }, had: { value: -9 }, cahaya: CAHAYA_W, songsang: { value: 0 }, dedah: { value: 1 } }, vertexShader: '#include <common>\n#include <fog_pars_vertex>\n' + VD, fragmentShader: FD, side: T.DoubleSide, fog: true, toneMapped: false }); return m; }
 const nadaD = m => r => { m.uniforms.songsang.value = r.getRenderTarget() ? 1 : 0; m.uniforms.dedah.value = r.toneMappingExposure; m.uniformsNeedUpdate = true; };
-function duduk3D(q, y) { if (y && !q.lap) { const m = bahanD(q.c), l = q.lap = new T.Mesh(geoDuduk(q.c.id, .47), m); l.position.y = .47; l.castShadow = true; l.onBeforeRender = nadaD(m); q.o.add(l); } if (q.lap) q.lap.visible = !!y; }
+function duduk3D(q, y) { if (y && !q.lap) { const m = bahanD(q.c), l = q.lap = new T.Mesh(geoDuduk(q.c.id, .47), m); l.position.y = .47; l.castShadow = true; l.onBeforeRender = nadaD(m); q.o.add(l); } if (q.lap) { q.lap.visible = !!y; q.lap.material.uniforms.had.value = q.had ?? -9; } } // had: kaki di bawah paras ini tersembunyi di dalam badan kereta
 // pakaian lama (warna baju, tudung, kot) dipadankan dengan lukisan yang paling hampir
 const gelapW = (h, f = .55) => rgb(h).reduce((a, v) => a << 8 | Math.round(v * f), 0), CRK = { 7: 1, 2: 2 };
 // guru kekal memakai lukisan guru asal (1-9), bukan lukisan pelajar

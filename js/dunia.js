@@ -126,10 +126,11 @@ rumah(-7.6, 51, 1, 1); rumah(8, 67, -1, 3); rumah(-8, 67, -1, 5);
 for (const z of [28, 38, 47, 56]) { lampu(-1.8, z); lampu(1.8, z); } for (const x of [-34, -22, -11, 11, 22, 34]) { lampu(x, 41.2); lampu(x, 60.8); }
 papan('Kampong Ayer', 0, G + 4, 27, 5, 1.1, 0); papan('Kampong Ayer', 0, G + 4, 26.7, 5, 1.1, Math.PI); C(M.gelap, -2.3, G, 26.85, .1, .1, 4.4, 6); C(M.gelap, 2.3, G, 26.85, .1, .1, 4.4, 6);
 
+{ const x = -15.5, z = 27.6, r = -2.2; add(new T.SphereGeometry(1, 14, 8, 0, 6.3, 1.57, 1.6).scale(.62, .5, 2.4), M.sampan ??= L(0x8a5a36, { side: T.DoubleSide }), x, .5, z, r); add(new T.TorusGeometry(1, .06, 6, 24).rotateX(Math.PI / 2).scale(.62, 1, 2.4), M.kayu2, x, .5, z, r); add(box(1.1, .08, .34), M.kayu2, x, .48, z, r); K(x, z, 3.6, 3.6, 0); } // sampan pak cik mengail
 // ---------- TEBING BANDAR ----------
 tanah(-72, 72, -46, -14); tanah(-72, -44, -112, -46); tanah(44, 72, -112, -46); tanah(-26, 26, -112, -62);
 B(M.batu, 0, -1, -13.8, 144, G + 1.25, .8); titi(-3, 3, -14, -6);
-lapik(-72, 72, -19, -14, M.batu); lapik(-4, 4, -46, -19, M.batu); lapik(4, 66, -33, -27, M.batu); lapik(-24, 4, -44, -40, M.batu);
+lapik(-72, 72, -19, -14, M.batu); lapik(-4, 4, -46, -19, M.batu); lapik(4, 68, -33, -27, M.batu); lapik(-24, 4, -44, -40, M.batu);
 tanah(-4, 4, -62, -46, M.marmar); for (const s of [-1, 1]) { B(M.putih, s * 3.8, G, -54, .35, .9, 16); K(s * 3.9, -54, .4, 16, 1); }
 for (let x = -66; x <= 66; x += 12) if (Math.abs(x) > 4) { lampu(x, -15.5); if (x > -20 && x < 20) kelapa(x === -6 ? -9 : x + 5, -21); }
 for (const z of [-24, -36]) { lampu(-4.6, z); lampu(4.6, z); }
@@ -143,13 +144,31 @@ for (const s of [-1, 1]) for (const z of [-64, -68]) kelapa(s * 11, z, .8);
 
 // ---------- TAMU ----------
 papan('Pasar', 9.5, G + 5, -30, 6, 1.5, -Math.PI / 2); for (const z of [-33.4, -26.6]) { C(M.gelap, 9.6, G, z, .16, .2, 6.2, 8); C(M.emas, 9.6, G + 6.2, z, .02, .24, .5, 8); } B(M.gelap, 9.6, G + 5.9, -30, .2, .2, 7);
-const GERAI = ['Kuih', 'Kurma', 'Buah', 'Kain Tenunan', 'Minyak Wangi', 'Kitab', 'Anyaman', 'Songkok'];
+const GERAI = ['Ambuyat', 'Kuih', 'Kurma', 'Buah', 'Kain Tenunan', 'Nasi Katok Brunei', 'Minyak Wangi', 'Kitab', 'Anyaman', 'Songkok'];
+// ambuyat: kanji sagu putih jernih dalam mangkuk besar, candas buluh, cacah dan lauk
+const PG = L(0xf6f4ee); // pinggan mangkuk
+function hidangAmbuyat(x, y, z) {
+  const sagu = M.sagu ??= L(0xeef0ea), cacah = M.cacah ??= L(0x9a4a1e);
+  for (const [k, r] of [[-1.7, .62], [1.7, .62]]) { C(PG, x + k, y, z, r, r * .62, .34, 18); add(new T.SphereGeometry(r * .92, 18, 8, 0, 6.3, 0, 1.6).scale(1, .42, 1), sagu, x + k, y + .3, z); for (const s of [-1, 1]) add(cyl(.022, .03, .95, 5), M.kayu2, x + k + s * .05, y + .78, z - .05, 0, .3, s * .12); add(box(.16, .05, .05), M.kayu, x + k, y + 1.2, z + .08); }
+  for (const [k, m] of [[-.75, cacah], [-.25, M.merah], [.3, M.hijau], [.8, M.kuning]]) { C(PG, x + k, y, z + .28, .2, .13, .16, 12); add(cyl(.17, .17, .02, 12), m, x + k, y + .16, z + .28); }
+  for (const k of [-.5, .5]) { C(PG, x + k, y, z - .28, .36, .26, .07, 16); add(ball(.13, 7).scale(2, .7, .8), M.kayu, x + k, y + .13, z - .28); add(new T.ConeGeometry(.11, .16, 4), M.kayu, x + k + .3, y + .13, z - .28, 0, 0, 1.57); for (let q = 0; q < 3; q++) add(ball(.06, 5), M.daun, x + k - .2 + q * .18, y + .11, z - .08); }
+  for (const s of [-1, 1]) C(M.hijau, x + s * 2.9, y, z, .2, .16, .5, 10);
+}
+// nasi katok: nasi berbungkus kertas perang, ayam goreng dan sambal
+function hidangKatok(x, y, z) {
+  const kertas = M.kertas ??= L(0xc99a5e), ayam = M.ayam ??= L(0xb8651f);
+  for (let k = 0; k < 6; k++) for (let q = 0; q < (k % 2 ? 1 : 2); q++) add(cyl(.17, .34, .34, 4), kertas, x - 2.95 + k * .42, y + .17 + q * .34, z + (k % 2 ? .3 : -.12), .78 + k * .2);
+  C(M.kelabu, x - .1, y, z, .62, .5, .14, 18); for (let k = 0; k < 9; k++) { const a = k * 2.4, r = .1 + (k % 3) * .16; add(ball(.15, 7).scale(1.35, .85, .9), ayam, x - .1 + Math.cos(a) * r, y + .22 + (k % 2) * .12, z + Math.sin(a) * r, a); }
+  C(PG, x + .95, y, z + .1, .32, .24, .22, 14); add(cyl(.29, .29, .03, 14), M.merah, x + .95, y + .21, z + .1);
+  for (const k of [1.75, 2.6]) { C(PG, x + k, y, z, .4, .3, .06, 16); add(new T.SphereGeometry(.23, 12, 7, 0, 6.3, 0, 1.6), M.sagu ??= L(0xeef0ea), x + k - .08, y + .05, z - .06); add(ball(.12, 7).scale(1.4, .8, .9), ayam, x + k + .16, y + .12, z + .12); add(ball(.07, 6), M.merah, x + k - .16, y + .1, z + .2); }
+}
 GERAI.forEach((n, i) => {
-  const f = i < 4 ? 1 : -1, x = 17 + (i % 4) * 11.5, z = f > 0 ? -37 : -23, c = [M.kuning, M.hijau, M.merah, M.biru][i % 4];
+  const f = i < 5 ? 1 : -1, x = 17 + (i % 5) * 11.5, z = f > 0 ? -37 : -23, c = [M.kuning, M.hijau, M.merah, M.biru, M.ungu][i % 5];
   for (const a of [-3.6, 3.6]) for (const b of [-2, 2]) C(M.kayu, x + a, G, z + b, .11, .11, b * f > 0 ? 3.1 : 3.9, 6);
   for (let k = 0; k < 8; k++) add(box(1, .08, 5.4), k % 2 ? M.putih : c, x - 3.5 + k, G + 3.55, z + f * .3, 0, f * .19);
   B(M.kayu2, x, G, z + f * 1.6, 7, 1, 1.3); B(c, x, G + .1, z + f * 2.27, 6.6, .75, .05); papan(n, x, G + 3.42, z + f * 3.12, 3.4, .72, f > 0 ? 0 : Math.PI);
-  for (let k = 0; k < 5; k++) { const bx = x - 2.6 + k * 1.3, bz = z + f * 1.6;
+  if (n === 'Ambuyat') hidangAmbuyat(x, G + 1, z + f * 1.6); else if (n === 'Nasi Katok Brunei') hidangKatok(x, G + 1, z + f * 1.6);
+  else for (let k = 0; k < 5; k++) { const bx = x - 2.6 + k * 1.3, bz = z + f * 1.6;
     if (n === 'Kain Tenunan' || n === 'Kitab') for (let q = 0; q < 3; q++) B(WARNA[(k + q * 2) % 7], bx, G + 1 + q * .16, bz, .9, .15, .7, q * .1);
     else if (n === 'Songkok') C(k % 2 ? M.gelap : M.ungu, bx, G + 1, bz, .3, .34, .38, 14);
     else if (n === 'Minyak Wangi') for (let q = 0; q < 3; q++) { C([M.kaca, M.ungu, M.biru][q], bx + q * .28 - .28, G + 1, bz, .1, .13, .34, 8); add(ball(.07, 6), M.emas, bx + q * .28 - .28, G + 1.4, bz); }
