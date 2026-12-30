@@ -49,7 +49,7 @@ function kampus(id, u) {
   B(M.biru, 0, G + .9, -35.6, 20, 7.4, .4); for (const s of [-1, 1]) { B(M.emas, s * 10, G + .9, -35.5, .4, 7.8, .5); C(M.hijau, s * 9, G + .9, -27, .5, .35, .7, 10); add(ball(.75, 8), M.daun, s * 9, G + 2.1, -27); } papan('Majlis Konvokesyen', 0, G + 6.4, -35.3, 13, 1.5, 0); K(0, -31, 24.6, 10.8, 1); K(0, -35.6, 20, 1, 8);
   C(M.putih, 3.2, G + .9, -31.5, .5, .6, 1.1, 12);
   // kerusi hadirin; orangnya diletakkan oleh hadirin() dalam watak.js
-  for (const [x, z] of KERUSI) { B(M.kayu, x, G + .18, z + .1, .74, .1, .52); B(M.kayu, x, G + .18, z + .38, .74, .72, .07); for (const s of [-.32, .32]) for (const q of [-.12, .36]) B(M.gelap, x + s, G, z + q, .06, .2, .06); }
+  for (const [x, z] of KERUSI) { B(M.kayu, x, G + .31, z + .1, .7, .07, .46); for (const y of [.52, .74]) B(M.kayu, x, G + y, z + .33, .7, .15, .05); for (const s of [-.31, .31]) { B(M.gelap, x + s, G, z - .08, .05, .32, .05); B(M.gelap, x + s, G, z + .33, .05, .9, .05); } } // rangka terbuka supaya kaki orang yang duduk kelihatan
   for (const s of [-1, 1]) K(s * 6.8, -14.9, 9, 12, 1);
 }
 // ---------- senarai zon ----------

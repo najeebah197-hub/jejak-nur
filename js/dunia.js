@@ -131,42 +131,18 @@ tanah(-72, 72, -46, -14); tanah(-72, -44, -112, -46); tanah(44, 72, -112, -46); 
 B(M.batu, 0, -1, -13.8, 144, G + 1.25, .8); titi(-3, 3, -14, -6);
 lapik(-72, 72, -19, -14, M.batu); lapik(-4, 4, -46, -19, M.batu); lapik(4, 66, -33, -27, M.batu); lapik(-24, 4, -44, -40, M.batu);
 tanah(-4, 4, -62, -46, M.marmar); for (const s of [-1, 1]) { B(M.putih, s * 3.8, G, -54, .35, .9, 16); K(s * 3.9, -54, .4, 16, 1); }
-for (let x = -66; x <= 66; x += 12) if (Math.abs(x) > 4) { lampu(x, -15.5); if (x > -20 && x < 20) kelapa(x + 5, -21); }
+for (let x = -66; x <= 66; x += 12) if (Math.abs(x) > 4) { lampu(x, -15.5); if (x > -20 && x < 20) kelapa(x === -6 ? -9 : x + 5, -21); }
 for (const z of [-24, -36]) { lampu(-4.6, z); lampu(4.6, z); }
 for (const [x, z] of [[56, -52], [62, -70], [52, -88], [64, -100], [-14, -30]]) pokok(x, z, 1 + rnd() * .5);
 for (const [x, z] of [[47, -50], [47, -64], [47, -78]]) kelapa(x, z, 1.1);
 
-// ---------- MASJID OMAR 'ALI SAIFUDDIEN ----------
+// ---------- halaman masjid dan bahtera: binaannya dalam bahagian MERCU TANDA di bawah ----------
 const menara = (x, z, r, h, y = G, tingkat = 3) => { C(M.marmar, x, y, z, r * .82, r, h, 12); for (let i = 1; i <= tingkat; i++) { const yy = y + h * i / tingkat; C(M.putih, x, yy - .5, z, r * 1.35, r * .95, .5, 12); C(M.krim, x, yy, z, r * 1.35, r * 1.35, .16, 12); } C(M.marmar, x, y + h, z, r * .6, r * .66, r * 2, 10); dome(x, y + h + r * 2, z, r * .78); };
-lapik(-26, 26, -112, -62, M.marmar); {
-  const z = -88; B(M.krim, 0, G, z, 40, .5, 32); B(M.marmar, 0, G, z, 34, 9, 28); B(M.putih, 0, G + 8.8, z, 35.4, .7, 29.4); B(M.krim, 0, G + 8.3, z, 34.8, .5, 28.8);
-  for (let x = -16.5; x <= 16.5; x += 1.5) for (const s of [-1, 1]) add(new T.ConeGeometry(.35, .9, 4), M.putih, x, G + 9.9, z + s * 14.4);
-  B(M.marmar, 0, G + 9, z, 21, 3.6, 21); B(M.putih, 0, G + 12.4, z, 22, .5, 22);
-  C(M.marmar, 0, G + 12.8, z, 8.4, 8.8, 4, 24); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8; win(Math.sin(a) * 8.6, G + 13.3, z + Math.cos(a) * 8.6, 1.5, 2.8, a); }
-  C(M.putih, 0, G + 16.6, z, 9.1, 8.8, .6, 24); dome(0, G + 17.1, z, 8.6);
-  for (const a of [-13, -9.2, 9.2, 13]) win(a, G + .8, z + 14, 2.4, 6); for (const s of [-1, 1]) for (let k = -10; k <= 10; k += 4) win(s * 17, G + .8, z + k, 2.4, 6, s * Math.PI / 2);
-  B(M.marmar, 0, G, z + 16, 13, 10.4, 5); B(M.putih, 0, G + 10.2, z + 16, 14, .6, 6); win(0, G, z + 18.52, 5.4, 8.2); for (const s of [-1, 1]) { win(s * 4.6, G + .8, z + 18.52, 1.6, 5.4); menara(s * 6.4, z + 18.2, .7, 11.5, G, 2); }
-  add(archG(3.6, 6), M.kayu, 0, G, z + 18.72); B(M.emas, 0, G, z + 18.75, .08, 5.6, .06); for (const s of [-1, 1]) add(new T.TorusGeometry(.2, .05, 6, 12), M.emas, s * .4, G + 2, z + 18.8); dome(0, G + 10.8, z + 16, 2.2);
-  for (const s of [-1, 1]) for (const t of [-1, 1]) menara(s * 17, z + t * 14, 1.1, 13, G, 2);
-  for (const s of [-1, 1]) for (const t of [-1, 1]) { C(M.marmar, s * 9.4, G + 12.8, z + t * 9.4, 1.3, 1.3, 1.6); dome(s * 9.4, G + 14.4, z + t * 9.4, 1.4); }
-  K(0, z, 36, 30, 20); K(0, z + 16, 14, 5.4, 11); menara(22, -76, 2.3, 34, G, 4); K(22, -76, 5, 5, 40);
-  B(M.kaca, 22, G + 33, -76, 3.2, 1.4, 3.2);
-}
+lapik(-26, 26, -112, -62, M.marmar);
 for (const s of [-1, 1]) for (const z of [-64, -68]) kelapa(s * 11, z, .8);
 
-// ---------- BAHTERA MAHLIGAI ----------
-tanah(-21, -19, -51.5, -46, M.marmar); W(-35, -17, -56.6, -51.4); {
-  const x = -26, z = -54, s = new T.Shape(); s.moveTo(-14.5, 5.4); s.quadraticCurveTo(-11.5, 1.2, -8, G); s.lineTo(8, G); s.quadraticCurveTo(11.5, 1.2, 14.5, 5.4); s.quadraticCurveTo(12.6, -.6, 8, -1); s.lineTo(-8, -1); s.quadraticCurveTo(-12.6, -.6, -14.5, 5.4);
-  add(new T.ExtrudeGeometry(s, { depth: 5.6, bevelEnabled: false, curveSegments: 10 }), M.marmar, x, 0, z - 2.8);
-  add(new T.ExtrudeGeometry(s, { depth: 5.9, bevelEnabled: false, curveSegments: 10 }), M.emas, x, -1.3, z - 2.95);
-  for (const e of [-1, 1]) add(new T.TorusGeometry(1, .22, 8, 16, 4.4), M.emas, x + e * 14.3, 6, z, e > 0 ? 0 : Math.PI, 0, -1);
-  B(M.krim, x - 3, G, z, 7, .3, 4.6); for (const a of [-1, 0, 1]) for (const b of [-1, 1]) C(M.putih, x - 3 + a * 3, G, z + b * 2, .16, .2, 3.4, 8);
-  for (let i = 0; i < 3; i++) add(cyl(1.7 - i * .55, 5 - i * 1.4, 1.1, 4), i % 2 ? M.putih : M.emas, x - 3, G + 3.9 + i * 1.1, z, Math.PI / 4); dome(x - 3, G + 7, z, .7);
-  K(x - 3, z, 7, 4.6, 6); lampu(-33.6, -52); lampu(-18, -56);
-}
-
 // ---------- TAMU ----------
-papan('Tamu', 9.5, G + 4.6, -30, 5, 1.2, -Math.PI / 2); C(M.gelap, 9.6, G, -33, .12, .14, 5.4, 6); C(M.gelap, 9.6, G, -27, .12, .14, 5.4, 6); B(M.gelap, 9.6, G + 5.3, -30, .16, .16, 6.2);
+papan('Pasar', 9.5, G + 5, -30, 6, 1.5, -Math.PI / 2); for (const z of [-33.4, -26.6]) { C(M.gelap, 9.6, G, z, .16, .2, 6.2, 8); C(M.emas, 9.6, G + 6.2, z, .02, .24, .5, 8); } B(M.gelap, 9.6, G + 5.9, -30, .2, .2, 7);
 const GERAI = ['Kuih', 'Kurma', 'Buah', 'Kain Tenunan', 'Minyak Wangi', 'Kitab', 'Anyaman', 'Songkok'];
 GERAI.forEach((n, i) => {
   const f = i < 4 ? 1 : -1, x = 17 + (i % 4) * 11.5, z = f > 0 ? -37 : -23, c = [M.kuning, M.hijau, M.merah, M.biru][i % 4];
@@ -194,18 +170,9 @@ makam(119, -42, 'Makam Sultan Sharif Ali', M.hijau); makam(143, -42, 'Makam Sult
 for (const [x, z] of [[103, -22], [106, -50], [131, -54], [157, -52], [156, -24], [142, -21], [128, -20], [102, -36], [118, -58], [150, -59]]) pokok(x, z, 1.2 + rnd() * .6);
 for (const x of [100, 107, 124, 135, 148, 159]) kelapa(x, -14.5); for (const x of [111, 131, 151]) lampu(x, -28);
 
-// ---------- JAME' 'ASR ----------
-tanah(-174, -96, -84, -12); titi(-138, -132, -12, -5); lapik(-139, -131, -34, -12, M.marmar); lapik(-162, -108, -76, -32, M.batu); {
-  const x = -135, z = -56; B(M.krim, x, G, z, 40, .6, 30); B(M.marmar, x, G, z, 35, 8, 25); B(M.biru, x, G + 7, z, 35.2, .8, 25.2); B(M.putih, x, G + 8, z, 36.4, .5, 26.4);
-  for (let k = -14; k <= 14; k += 4) if (Math.abs(k) > 3) win(x + k, G + .8, z + 12.5, 2.4, 5.4); for (const s of [-1, 1]) for (let k = -9; k <= 9; k += 4.5) win(x + s * 17.5, G + .8, z + k, 2.4, 5.4, s * Math.PI / 2);
-  B(M.marmar, x, G, z + 14, 9, 9.4, 5); B(M.putih, x, G + 9.2, z + 14, 10, .5, 6); win(x, G, z + 16.52, 5, 7.6); add(archG(3.4, 5.6), M.kayu, x, G, z + 16.7); B(M.emas, x, G, z + 16.72, .08, 5.2, .06); dome(x, G + 9.6, z + 14, 2.4);
-  C(M.marmar, x, G + 8, z, 7, 7.4, 4.4, 24); C(M.biru, x, G + 11.6, z, 7.15, 7.15, .6, 24); dome(x, G + 12.3, z, 6.8);
-  for (const a of [-1, 1]) for (const b of [-1, 0, 1]) { C(M.marmar, x + a * 12, G + 8, z + b * 8, 2.1, 2.1, 1.8, 16); dome(x + a * 12, G + 9.8, z + b * 8, 2.1); }
-  for (const a of [-1, 1]) for (const b of [-1, 1]) { menara(x + a * 22, z + b * 17, 1.5, 25, G, 4); C(M.biru, x + a * 22, G + 20, z + b * 17, 1.5, 1.52, 2, 12); K(x + a * 22, z + b * 17, 3.6, 3.6, 30); }
-  K(x, z, 37, 27, 14); K(x, z + 14, 10, 5.6, 10);
-  for (const s of [-1, 1]) { C(M.putih, x + s * 13, G, -26, 3.6, 3.8, .7, 24); C(M.biru, x + s * 13, G + .5, -26, 3.2, 3.2, .3, 24); C(M.putih, x + s * 13, G, -26, .3, .5, 2, 10); C(M.emas, x + s * 13, G + 2, -26, 1.1, .2, .4, 14); K(x + s * 13, -26, 7.4, 7.4, 1); }
-}
-for (const x of [-170, -160, -118, -104]) kelapa(x, -17); for (const [x, z] of [[-168, -40], [-169, -60], [-102, -44], [-101, -66], [-104, -26]]) pokok(x, z, 1.5); for (const z of [-16, -22, -30]) { lampu(-139.5, z); lampu(-130.5, z); }
+// ---------- JAME' 'ASR (halaman; binaannya dalam bahagian MERCU TANDA) ----------
+tanah(-174, -96, -84, -12); titi(-138, -132, -12, -5); lapik(-162, -108, -76, -39.4, M.batu);
+for (const x of [-170, -160, -118, -104]) kelapa(x, -17); for (const [x, z] of [[-168, -40], [-169, -60], [-102, -44], [-101, -66], [-104, -26]]) pokok(x, z, 1.5); for (const z of [-14.5, -24.5, -34.5]) { lampu(-141.6, z); lampu(-128.4, z); }
 
 // ---------- sekolah (dipakai oleh semua zon) ----------
 function sekolah(x, z, w, nama, atap = M.biru, dep = 12) { // menghadap +z; pos guru, perpustakaan dan surau
@@ -326,6 +293,98 @@ function papanKecil(t, x, z, w = 3.4, ry = 0) { papan(t, x, G + 2.5, z, w, .7, r
 }
 // Kampong Ayer: dua soalan di atas titian
 titikP('Titian hadapan', -28.5, 40.4); titikP('Titian belakang', 28.5, 61.7, Math.PI); kamera('ayer', [30, 11, 14], [2, 1, 48]); halaman(0, 23, 3, 20); catat1('ayer');
+// ---------- MERCU TANDA: Bahtera Mahligai, Masjid Omar 'Ali Saifuddien dan Masjid Jame' 'Asr, mengikut gambar rujukan ----------
+Object.assign(M, { pualam: L(0xfffbf2), bahtera: L(0xdcc896), bahteraT: L(0xb99c5e), firusP: L(0xa6d3c2), kacaM: L(0x2e5570), kelabuT: L(0x46535e), bataM: L(0x9c4a34), papanB: L(0x0d3b45), bungaR: L(0xe0568f) });
+const jubinT = (n, f, ux, uy) => { const c = document.createElement('canvas'); c.width = c.height = n; f(c.getContext('2d'), n); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(ux, uy); t.anisotropy = 8; return t; };
+const bintangK = (k, x, y, r, c) => { k.fillStyle = c; for (const a of [0, Math.PI / 4]) { k.save(); k.translate(x, y); k.rotate(a); k.fillRect(-r * .72, -r * .72, r * 1.44, r * 1.44); k.restore(); } };
+{
+  const rata = g => { g = g.index ? g.toNonIndexed() : g; g.computeVertexNormals(); return g; }, kakilima = (m, x0, x1, z, y, st, h = .8) => { const n = Math.max(1, Math.round((x1 - x0) / st)); for (let i = 0; i <= n; i++) C(m, x0 + (x1 - x0) * i / n, y, z, .09, .12, h, 6); B(m, (x0 + x1) / 2, y + h, z, x1 - x0 + .2, .14, .26); },
+    pagarK = (m, x, z, w, d, y, st = 1.2) => { for (const s of [-1, 1]) { kakilima(m, x - w / 2, x + w / 2, z + s * d / 2, y, st); const n = Math.round(d / st); for (let i = 1; i < n; i++) C(m, x + s * w / 2, y, z - d / 2 + d * i / n, .09, .12, .8, 6); B(m, x + s * w / 2, y + .8, z, .26, .14, d); } },
+    gerbang = (x, y, z, w, h, ry, kc = M.kacaM, bk = M.pualam) => { const nx = Math.sin(ry), nz = Math.cos(ry); add(archG(w + .42, h + .32), bk, x + nx * .05, y - .02, z + nz * .05, ry); add(archG(w, h), kc, x + nx * .09, y, z + nz * .09, ry); },
+    KUB = lathe([[.97, 0], [1.02, .16], [1.03, .36], [.98, .6], [.86, .84], [.67, 1.04], [.43, 1.19], [.2, 1.28], [.1, 1.33], [.08, 1.42], [.045, 1.46], [.03, 1.7], [0, 1.72]], 32), kubah = (x, y, z, r) => add(KUB, M.emas, x, y, z, 0, 0, 0, r),
+    cerucuk = (x, y, z, r, h, m = M.pualam) => { C(m, x, y, z, r, r * 1.08, h, 8); C(m, x, y + h, z, r * 1.35, r * 1.1, .22, 8); for (let i = 0; i < 6; i++) { const a = i * 1.0472; C(m, x + Math.cos(a) * r * .85, y + h + .2, z + Math.sin(a) * r * .85, .07, .07, r * 1.5, 5); } C(m, x, y + h + .2 + r * 1.5, z, r * 1.2, r * 1.2, .16, 8); kubah(x, y + h + .34 + r * 1.5, z, r); },
+    tiub = (m, p, r) => add(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(q => new T.Vector3(...q))), 10, r, 6), m, 0, 0, 0);
+
+  // ---------- BAHTERA MAHLIGAI: badan melengkung, haluan tinggi bergerigi, dua anjung firus dan mahligai bertingkat di tengah ----------
+  const X = -23, Z = -54, LB = 14, geladak = u => { const a = Math.max(0, Math.abs(u) - .58) / .42; return G + a * a * (u > 0 ? 6.2 : 4.4); }, lebar = u => Math.max(.1, 3.5 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 3)), .55)), hala = u => Math.max(0, Math.abs(u) - .7) / .3;
+  const jalur = (m, f, n = 36) => { const p = [], uv = [], ix = []; let L0 = 0; for (let i = 0; i <= n; i++) { const u = -1 + 2 * i / n, q = f(u); L0 = q.length; q.forEach(([z, y], j) => { p.push(X + u * LB + (u > 0 ? 1 : -.5) * hala(u) * Math.max(0, y - G) * .12, y, Z + z); uv.push(i / n * 12, j); }); } for (let i = 0; i < n; i++) for (let j = 0; j < L0 - 1; j++) { const a = i * L0 + j, b = a + L0; ix.push(a, b, a + 1, a + 1, b, b + 1); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); add(g, m, 0, 0, 0); };
+  const lunas = u => -1 + Math.pow(Math.abs(u), 5) * (u > 0 ? 3.4 : 2.6), sisi = (s, f) => u => { const q = f(u).map(([z, y]) => [z * s, y]); return s > 0 ? q : q.reverse(); };
+  for (const s of [-1, 1]) { // tiga jalur warna pada setiap sisi
+    jalur(M.bahteraT, sisi(-s, u => { const w = lebar(u), y = geladak(u), k = lunas(u); return [[w * .98, k + (y - k) * .62], [w * .8, k + (y - k) * .25], [0, k]]; }));
+    jalur(M.bahtera, sisi(-s, u => { const w = lebar(u), y = geladak(u), k = lunas(u); return [[w + .06, y + .05], [w + .04, k + (y - k) * .8], [w * .98, k + (y - k) * .6]]; }));
+    jalur(M.emas, sisi(-s, u => { const w = lebar(u), y = geladak(u); return [[w + .16, y + .16], [w + .2, y + .06], [w + .1, y - .06]]; }));
+  }
+  jalur(M.marmar, u => { const w = lebar(u), y = geladak(u) + .06; return [[w, y], [0, y], [-w, y]]; });
+  for (const s of [-1, 1]) for (let i = -8; i <= 8; i++) { const u = i / 14.5, x = X + u * LB; if (Math.abs(x + 20) < 1.7) continue; C(M.firusP, x, G, Z + s * (lebar(u) - .12), .08, .1, .75, 6); if (Math.abs(x + 1 + 20) >= 1.9 && i < 8) B(M.bahtera, x + LB / 29, G + .72, Z + s * (lebar(u) - .12), LB / 14.5 + .1, .12, .2); }
+  for (let i = 0; i < 9; i++) { const u = .7 + i * .032, x = X + u * LB + hala(u) * (geladak(u) - G) * .12; add(new T.ConeGeometry(.2, .75, 5), i > 5 ? M.merah : M.emas, x, geladak(u) + .45, Z, 0, 0, .55); if (i < 7) { const v = -.72 - i * .034; add(new T.ConeGeometry(.18, .62, 5), i > 4 ? M.merah : M.emas, X + v * LB - hala(v) * (geladak(v) - G) * .06, geladak(v) + .4, Z, 0, 0, -.5); } }
+  const anjung = x => { // anjung kecil berbumbung firus
+    B(M.krim, x, G, Z, 4.7, .14, 4.2); for (const a of [-2, -.68, .68, 2]) for (const b of [-1, 1]) { C(M.pualam, x + a, G + .1, Z + b * 1.8, .11, .14, 2.6, 8); if (a < 1.5) { const g = new T.TorusGeometry(.6, .07, 5, 12, Math.PI); add(g, M.firusP, x + a + .66, G + 2.05, Z + b * 1.8); } }
+    B(M.bahtera, x, G + 2.65, Z, 4.5, .22, 4.3); const sh = new T.Shape(); sh.moveTo(-2.75, 0); sh.quadraticCurveTo(-1.5, .55, -.16, 2.7); sh.lineTo(.16, 2.7); sh.quadraticCurveTo(1.5, .55, 2.75, 0); sh.lineTo(-2.75, 0);
+    for (const [m, L_, k, dy] of [[M.firusP, 4.6, 1, 0], [M.bahtera, 4.9, .93, -.02]]) { const g = new T.ExtrudeGeometry(sh, { depth: L_, bevelEnabled: false, curveSegments: 8 }).toNonIndexed ? new T.ExtrudeGeometry(sh, { depth: L_, bevelEnabled: false, curveSegments: 8 }) : null; g.translate(0, 0, -L_ / 2); const q = g.attributes.position; for (let i = 0; i < q.count; i++) { q.setZ(i, q.getZ(i) * (1 - .2 * q.getY(i) / 2.7)); q.setY(i, q.getY(i) * k); } add(rata(g), m, x, G + 2.84 + dy, Z, Math.PI / 2); }
+    B(M.emas, x, G + 5.5, Z, 3.8, .14, .22); for (const a of [-2, 2]) for (const b of [-1, 1]) K(x + a, Z + b * 1.8, .3, .3, 3); };
+  anjung(X - 7); anjung(X + 7);
+  { const X = -23.7; // mahligai di tengah
+    const tingkat = (y, w, h, m) => { const g = lathe([[1.42, 0], [1.02, .16], [.72, .42], [.52, .74], [.42, 1]], 4).rotateY(Math.PI / 4).scale(w / 2, h, w / 2); add(rata(g), m, X, y, Z); B(M.emas, X, y - .14, Z, w * 1.02, .16, w * 1.02); for (const a of [-1, 1]) for (const b of [-1, 1]) { const e = w * .5; tiub(M.emas, [[X + a * e * .96, y + .02, Z + b * e * .96], [X + a * e * 1.2, y + .1, Z + b * e * 1.2], [X + a * e * 1.36, y + .5, Z + b * e * 1.36], [X + a * e * 1.26, y + .92, Z + b * e * 1.26]], .085); } };
+    B(M.bahtera, X, G, Z, 4.2, 1.1, 3.8); B(M.emas, X, G + 1.05, Z, 4.35, .12, 3.95); for (const s of [-1, 1]) for (const a of [-1.3, 0, 1.3]) B(M.emas, X + a, G + .25, Z + s * 1.91, .85, .6, .04);
+    for (const a of [-1.75, -.6, .6, 1.75]) for (const b of [-1, 1]) { C(M.pualam, X + a, G + 1.1, Z + b * 1.6, .11, .14, 3.1, 8); if (a < 1.5) add(new T.TorusGeometry(.52, .08, 5, 12, Math.PI), M.bahtera, X + a + .57, G + 3.6, Z + b * 1.6); } for (const a of [-1, 1]) C(M.pualam, X + a * 1.75, G + 1.1, Z, .11, .14, 3.1, 8);
+    B(M.firusP, X, G + 4.15, Z, 4.1, .55, 3.8); B(M.bahtera, X, G + 4.7, Z, 4.5, .16, 4.3); tingkat(G + 5, 4.7, 1.7, M.firusP); B(M.bahtera, X, G + 6.4, Z, 2.1, .7, 2.1); tingkat(G + 7.2, 2.7, 1.5, M.firusP);
+    C(M.emas, X, G + 8.6, Z, .06, .16, .9, 8); add(ball(.2, 8), M.emas, X, G + 9.1, Z); for (const s of [-1, 1]) add(new T.ConeGeometry(.24, 1.1, 4), M.emas, X + s * .45, G + 9.62, Z, 0, 0, -s * 1.05); add(new T.ConeGeometry(.12, .5, 5), M.emas, X, G + 9.65, Z); K(X, Z, 4.3, 3.9, 8); }
+  // titian berpagar firus: dari tebing ke bahtera, dan terus ke halaman masjid
+  tanah(-21.2, -18.8, -46.4, -46, M.marmar); W(-21.2, -18.8, -51.6, -46); W(-21.2, -18.8, -62.6, -56.4); W(-32.4, -13.6, -56.9, -51.1);
+  for (const [a, b] of [[-50.4, -45.6], [-62.4, -57.6]]) { B(M.marmar, -20, G - .3, (a + b) / 2, 2.8, .36, b - a); for (const s of [-1, 1]) { const n = Math.round((b - a) / 1.1); for (let i = 0; i <= n; i++) C(M.firusP, -20 + s * 1.36, G, a + (b - a) * i / n, .09, .11, .85, 6); B(M.bahtera, -20 + s * 1.36, G + .82, (a + b) / 2, .22, .13, b - a + .2); } for (const z of [a + 1, b - 1]) for (const s of [-1, 1]) C(M.bahteraT, -20 + s * 1.1, -1, z, .16, .2, G + .8, 8); }
+  lampu(-26.9, -51.6); lampu(-13.2, -55.9);
+
+  // ---------- MASJID OMAR 'ALI SAIFUDDIEN: pualam putih, gerbang tirus tinggi, gendang kubah bertiang dan menara utama ----------
+  { const z = -88, P_ = M.pualam; B(M.marmar, 0, G, z, 40, .5, 32); B(P_, 0, G, z, 32, 8.4, 26); B(M.marmar, 0, G + 8.2, z, 33.4, .5, 27.4); pagarK(P_, 0, z, 32.8, 26.8, G + 8.7);
+    for (const s of [-1, 1]) { for (const x of [7.6, 9.6, 11.6, 13.6]) { gerbang(s * x, G + .9, z + 13, 1.15, 5.6, 0); add(new T.CircleGeometry(.32, 8), M.kacaM, s * x, G + 7.3, z + 13.06); } for (let k = -11; k <= 11; k += 2) { gerbang(s * 16, G + .9, z + k, 1.15, 5.6, s * Math.PI / 2); } }
+    B(P_, 0, G + 8.6, z, 22, 4.4, 19); B(M.marmar, 0, G + 12.8, z, 23, .4, 20); pagarK(P_, 0, z, 22.6, 19.6, G + 13.2, 1.4); for (const s of [-1, 1]) for (let k = -9; k <= 9; k += 1.8) { gerbang(k, G + 9.6, z + s * 9.5, .8, 2.7, s > 0 ? 0 : Math.PI); if (Math.abs(k) < 8) gerbang(s * 11, G + 9.6, z + k, .8, 2.7, s * Math.PI / 2); }
+    C(P_, 0, G + 13, z, 8.4, 8.8, 1.2, 32); C(P_, 0, G + 14, z, 7.1, 7.1, 5, 32); for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, b = a + Math.PI / 24; gerbang(Math.sin(a) * 7.05, G + 14.3, z + Math.cos(a) * 7.05, .92, 3.7, a); C(P_, Math.sin(b) * 7.75, G + 14.1, z + Math.cos(b) * 7.75, .15, .18, 4.6, 7); }
+    C(M.marmar, 0, G + 18.6, z, 8.5, 8.1, .6, 32); C(P_, 0, G + 19.2, z, 7.9, 8.2, .5, 32); kubah(0, G + 19.6, z, 7.7); C(P_, 0, G + 29.3, z, .9, 1.3, 1.2, 12); for (let i = 0; i < 8; i++) { const a = i * .7854; C(P_, Math.cos(a) * .72, G + 30.3, z + Math.sin(a) * .72, .09, .09, 1.5, 5); } C(P_, 0, G + 31.7, z, 1.1, 1.1, .2, 12); dome(0, G + 31.8, z, .9);
+    B(P_, 0, G, z + 16, 12, 11, 5); B(M.marmar, 0, G + 10.8, z + 16, 13, .5, 6); pagarK(P_, 0, z + 16, 12.4, 5.4, G + 11.3, 1.2); add(archG(7.2, 10), M.marmar, 0, G, z + 18.55); add(archG(6.4, 9.4), M.emas, 0, G, z + 18.6); add(archG(6, 9.1), M.kacaM, 0, G, z + 18.64); add(archG(3.6, 6), M.kayu, 0, G, z + 18.72); B(M.emas, 0, G, z + 18.75, .08, 5.6, .06); for (const s of [-1, 1]) { add(new T.TorusGeometry(.2, .05, 6, 12), M.emas, s * .4, G + 2, z + 18.8); for (const y of [.8, 6]) gerbang(s * 4.7, G + y, z + 18.5, 1.1, 3.9, 0); cerucuk(s * 6.3, G, z + 18.4, .62, 12.4); }
+    for (let i = 0; i < 3; i++) B(M.marmar, 0, G, z + 18.6 + .55 * (3 - i) / 2, 9 - i * .6, .09 * (i + 1), .55 * (3 - i));
+    for (const s of [-1, 1]) { for (const t of [-1, 1]) { cerucuk(s * 16.2, G, z + t * 13.2, 1, 13.4); cerucuk(s * 10.6, G + 12.8, z + t * 9.2, .9, 2.4); } cerucuk(s * 16.2, G + 8.6, z, .8, 2.6); }
+    K(0, z, 36, 30, 20); K(0, z + 16, 14, 5.4, 11);
+    // sayap rendah dan menara utama di sebelah kanan
+    B(P_, 21, G, -94, 9.6, 5.4, 15); B(M.marmar, 21, G + 5.2, -94, 10, .35, 15.6); pagarK(P_, 21, -94, 9.6, 15, G + 5.5, 1.5); for (let k = -3.6; k <= 3.7; k += 1.8) gerbang(21 + k, G + .5, -86.5, 1.05, 4, 0); for (let k = -6.3; k <= 6.4; k += 1.8) gerbang(25.8, G + .5, -94 + k, 1.05, 4, Math.PI / 2); K(21, -94, 10, 15.6, 7);
+    const mx = 22, mz = -76; B(P_, mx, G, mz, 4.8, 12, 4.8); B(M.marmar, mx, G + 11.8, mz, 5.8, .4, 5.8); pagarK(P_, mx, mz, 5.4, 5.4, G + 12.2, .9); for (const a of [0, 1, 2, 3]) { const r = a * Math.PI / 2; gerbang(mx + Math.sin(r) * 2.4, G + .8, mz + Math.cos(r) * 2.4, 1.6, 5, r); gerbang(mx + Math.sin(r) * 2.4, G + 7, mz + Math.cos(r) * 2.4, 1.3, 3.6, r); }
+    C(P_, mx, G + 12, mz, 1.75, 1.95, 19, 8); for (const y of [19, 26, 31]) { C(M.marmar, mx, G + y - .7, mz, 2.7, 1.8, .7, 16); C(P_, mx, G + y, mz, 2.75, 2.75, .18, 16); for (let i = 0; i < 16; i++) { const a = i * .3927; C(P_, mx + Math.cos(a) * 2.55, G + y + .15, mz + Math.sin(a) * 2.55, .07, .07, .75, 5); } add(new T.TorusGeometry(2.55, .09, 5, 20), P_, mx, G + y + .95, mz, 0, Math.PI / 2); } for (const y of [13.4, 20.4, 27.2]) for (let i = 0; i < 4; i++) { const r = i * Math.PI / 2 + Math.PI / 8; gerbang(mx + Math.sin(r) * 1.72, G + y, mz + Math.cos(r) * 1.72, .7, 3, r); }
+    for (let i = 0; i < 8; i++) { const a = i * .7854; C(P_, mx + Math.cos(a) * 1.4, G + 31.1, mz + Math.sin(a) * 1.4, .13, .15, 3.2, 6); } C(M.kacaM, mx, G + 31, mz, .9, .9, 3.2, 10); C(P_, mx, G + 34.2, mz, 1.9, 1.7, .35, 16); kubah(mx, G + 34.5, mz, 1.6); K(mx, mz, 5.4, 5.4, 40); }
+
+  // ---------- MASJID JAME' 'ASR: kubah emas besar, dua kubah pengapit, empat menara bercorak dan dataran jubin berdinding gerbang ----------
+  { const x = -135, z = -56, P_ = M.pualam, D = M.kelabuT; B(M.marmar, x, G, z, 42, .5, 31); B(D, x, G, z, 35.4, 1, 25.4); B(P_, x, G, z, 35, 9, 25); B(D, x, G + 8.9, z, 36, .5, 26); B(P_, x, G + 9.4, z, 34.4, .9, 24.4); B(D, x, G + 10.2, z, 35, .2, 25);
+    const lajur = (cx, cz, ry) => { const nx = Math.sin(ry), nz = Math.cos(ry); add(archG(2.7, 6.9), D, cx + nx * .06, G + 1, cz + nz * .06, ry); add(archG(2.2, 6.4), M.emas, cx + nx * .1, G + 1, cz + nz * .1, ry); for (let i = 0; i < 5; i++) B(M.kaca, cx + nx * .12, G + 1.5 + i * .85, cz + nz * .12, ry ? .06 : 1.9, .3, ry ? 1.9 : .06); B(M.firusP, cx + nx * .06, G + 8.1, cz + nz * .06, ry ? .1 : 2.4, .5, ry ? 2.4 : .1); };
+    for (const s of [-1, 1]) { for (const k of [8.7, 11.8, 14.9]) lajur(x + s * k, z + 12.5, 0); for (let k = -10; k <= 10; k += 3.3) lajur(x + s * 17.5, z + k, s * Math.PI / 2); for (const k of [7.2, 10.25, 13.35, 16.5]) { C(P_, x + s * k, G, z + 13.1, .24, .3, 7.6, 8); C(D, x + s * k, G + 7.5, z + 13.1, .4, .28, .4, 8); } }
+    // muka depan
+    B(D, x, G, z + 13.4, 14.4, 1, 6.4); B(P_, x, G, z + 13.4, 14, 12.4, 6); B(D, x, G + 10.2, z + 13.4, 14.3, .28, 6.3); B(D, x, G + 12.2, z + 13.4, 14.8, .4, 6.8); for (let i = 0; i < 15; i++) gerbang(x - 6.3 + i * .9, G + 10.65, z + 16.4, .5, 1.3, 0, D);
+    add(archG(8.6, 9.4), M.bahteraT, x, G, z + 16.45); add(archG(7.8, 8.8), D, x, G, z + 16.5); add(archG(4.6, 7.2), M.kacaM, x, G, z + 16.54); for (const s of [-1, 1]) for (const y of [1.6, 5.9]) { B(M.emas, x + s * 5.5, G + y - .12, z + 16.4, 1.7, 3.1, .08); B(M.bataM, x + s * 5.5, G + y, z + 16.44, 1.45, 2.86, .08); }
+    { const r = new T.Shape(); r.absarc(0, 1.6, 3.1, 0, Math.PI, false); r.lineTo(-3.1, 0); r.lineTo(-2.3, 0); r.lineTo(-2.3, 1.6); r.absarc(0, 1.6, 2.3, Math.PI, 0, true); r.lineTo(2.3, 0); r.lineTo(3.1, 0); r.lineTo(3.1, 1.6); add(new T.ExtrudeGeometry(r, { depth: 1.1, bevelEnabled: false, curveSegments: 16 }), P_, x, G, z + 16.4); B(M.kayu, x, G, z + 16.6, 3.4, 3.4, .1); B(M.emas, x, G, z + 16.68, .08, 3.4, .06); for (const s of [-1, 1]) add(new T.TorusGeometry(.18, .045, 6, 12), M.emas, x + s * .35, G + 1.6, z + 16.72); }
+    // kubah
+    B(P_, x, G + 10, z, 19, 2.6, 19); B(D, x, G + 12.5, z, 19.6, .35, 19.6); C(P_, x, G + 12.6, z, 8, 8.3, 3.2, 32); for (let i = 0; i < 26; i++) { const a = i * Math.PI / 13; gerbang(x + Math.sin(a) * 8.05, G + 13, z + Math.cos(a) * 8.05, 1, 2.3, a, D); } C(D, x, G + 15.7, z, 8.5, 8.3, .4, 32); kubah(x, G + 16, z, 8.2);
+    const kecil = (a, b, y, r) => { C(P_, a, y, b, r, r * 1.05, r * 1.5, 12); C(D, a, y + r * 1.5, b, r * 1.12, r * 1.04, .25, 12); kubah(a, y + r * 1.5 + .2, b, r); };
+    for (const s of [-1, 1]) { kecil(x + s * 5.4, z + 13.4, G + 12.5, 1.75); for (const t of [-1, 0, 1]) kecil(x + s * 13.4, z + t * 8.6, G + 10.2, 1.45); kecil(x + s * 5, z - 10.6, G + 10.2, 1.3); }
+    for (const a of [-1, 1]) for (const b of [-1, 1]) { const c = x + a * 20.4, e = z + b * 14.6; B(D, c, G, e, 3.5, 1, 3.5); B(P_, c, G + 1, e, 3.1, 8.6, 3.1); B(D, c, G + 9.5, e, 3.5, .35, 3.5); C(P_, c, G + 9.8, e, 1.4, 1.5, 17, 12); for (const [y, h] of [[11, .5], [13, 1.4], [16.6, .5], [20.6, 1.4], [23.2, .5]]) C(y % 1 > .5 ? M.firusP : D, c, G + y, e, 1.52, 1.55, h, 12); for (const y of [18.6, 25.6]) { C(D, c, G + y - .5, e, 2.15, 1.5, .5, 12); C(P_, c, G + y, e, 2.2, 2.2, .5, 12); C(M.firusP, c, G + y + .5, e, 2.05, 2.05, .3, 12); } C(P_, c, G + 26.4, e, 1.15, 1.3, 2.4, 12); for (let i = 0; i < 6; i++) { const r = i * 1.0472; gerbang(c + Math.sin(r) * 1.2, G + 26.6, e + Math.cos(r) * 1.2, .55, 1.7, r, D); } C(D, c, G + 28.8, e, 1.5, 1.3, .3, 12); kubah(c, G + 29, e, 1.4); K(c, e, 3.8, 3.8, 30); }
+    K(x, z, 37, 27, 14); K(x, z + 13.8, 15, 6.4, 13);
+    // dataran jubin bintang, dinding gerbang berjubin dan pasu bunga
+    const lt = jubinT(256, (k, n) => { k.fillStyle = '#efe3cf'; k.fillRect(0, 0, n, n); bintangK(k, n / 2, n / 2, 74, '#c8573a'); bintangK(k, n / 2, n / 2, 40, '#efe3cf'); for (const a of [0, n]) for (const b of [0, n]) bintangK(k, a, b, 40, '#d98a52'); k.strokeStyle = '#cdb89a'; k.lineWidth = 3; k.strokeRect(0, 0, n, n); }, 5, 9), pg = new T.PlaneGeometry(15, 27.4); pg.rotateX(-Math.PI / 2); add(pg, L(0xffffff, { map: lt }), x, G + .05, -25.7);
+    const lp = L(0xffffff, { map: jubinT(256, (k, n) => { k.fillStyle = '#dfe3ea'; k.fillRect(0, 0, n, n); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const a = (i + .5) * n / 4, b = (j + .5) * n / 4; bintangK(k, a, b, 25, '#7c93b8'); bintangK(k, a, b, 19, '#f6efe0'); bintangK(k, a, b, 12, (i + j) % 2 ? '#e0913f' : '#5a78a6'); } }, .5, .5), side: T.DoubleSide });
+    for (const s of [-1, 1]) { const wx = x + s * 7.9; B(P_, wx, G, -25.6, .7, .7, 24.4); B(P_, wx, G + 3.5, -25.6, .7, .7, 24.4); B(D, wx, G + 4.2, -25.6, 1, .22, 24.8); for (let i = 0; i <= 8; i++) { const c = -37.6 + i * 3; B(P_, wx, G, c, .74, 3.6, .55); B(D, wx - s * .39, G + .9, c, .04, 2.3, .26); if (i < 8) { const m = c + 1.5, buka = i % 3 === 1; if (!buka) { B(P_, wx + s * .16, G + .6, m, .3, 3, 2.6); add(archG(2.2, 2.75), D, wx - s * .01, G + .7, m, -s * Math.PI / 2); add(archG(1.95, 2.55), lp, wx - s * .05, G + .7, m, -s * Math.PI / 2); } else B(M.hijau, wx + s * .8, G, m, 1, 1.5, 2.4); } } K(wx, -25.6, .9, 25, 4); }
+    B(M.kelabuT, x, G, -27, 2.6, .3, 4.6); B(M.air ?? M.kacaBiru, x, G + .28, -27, 2.1, .08, 4.1); for (const c of [-28.2, -25.8]) { C(P_, x, G + .3, c, .75, .45, .9, 12); for (let i = 0; i < 9; i++) add(ball(.26, 6), i % 3 ? M.bungaR : M.daun, x + Math.cos(i * 2.4) * .42, G + 1.3 + (i % 3) * .14, c + Math.sin(i * 2.4) * .42); } K(x, -27, 2.9, 4.9, 1.5); }
+}
+// ---------- papan arah: teks dan anak panah besar supaya jalan ke masjid dan pasar mudah dijumpa ----------
+function papanTuju(x, z, ry, baris, luas = 0) { // baris: [teks, arah], arah: -1 kiri, 0 terus, 1 kanan
+  const w = 5.2, h = .98, c = Math.cos(ry), s = Math.sin(ry), y0 = G + (luas ? 2.3 : 2.1), tp = y0 - G + baris.length * 1.12, d = luas || w * .47; // luas: papan gantung merentangi jalan
+  for (const q of [-1, 1]) { const u = x + q * d * c, v = z - q * d * s; C(M.gelap, u, G, v, .1, .13, tp + .1, 8); add(ball(.17, 8), M.emas, u, G + tp + .2, v); K(u, v, .3, .3, 4); } if (luas) B(M.gelap, x, G + tp - .02, z, luas * 2, .14, .14, ry);
+  baris.forEach(([teks, a], i) => { const k0 = document.createElement('canvas'); k0.width = 768; k0.height = 144; const k = k0.getContext('2d'), t = new T.CanvasTexture(k0); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8;
+    const f = () => { const b = tx(teks), kn = a > 0, px = kn ? 768 - 76 : 76; k.fillStyle = '#0d3b45'; k.fillRect(0, 0, 768, 144); k.strokeStyle = '#ffc93c'; k.lineWidth = 8; k.strokeRect(8, 8, 752, 128); k.fillStyle = '#ffc93c'; k.fillRect(px - 60, 16, 120, 112); k.save(); k.translate(px, 72); k.rotate(a * Math.PI / 2); k.fillStyle = '#0d3b45'; k.beginPath(); for (const [u, v] of [[0, -42], [40, 2], [15, 2], [15, 42], [-15, 42], [-15, 2], [-40, 2]]) k.lineTo(u, v); k.fill(); k.restore();
+      k.fillStyle = '#fff4dc'; k.textAlign = 'center'; k.textBaseline = 'middle'; teksKanvas(k, [b], 0, 0, 570, 66); k.fillText(b, kn ? 318 : 450, 74); t.needsUpdate = true; }; f(); TANDA.add(f);
+    const y = y0 + (baris.length - 1 - i) * 1.12 + h / 2, m = new T.Mesh(new T.PlaneGeometry(w, h), L(0xffffff, { map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .4 })); m.position.set(x + OX + s * .12, y, z + c * .12); m.rotation.y = ry; B(M.gelap, x, y - h / 2 - .05, z, w + .1, h + .1, .14, ry); B(M.emas, x - s * .09, y - h / 2 + .06, z - c * .09, w - .16, h - .12, .04, ry); B(M.papanB, x - s * .11, y - h / 2 + .13, z - c * .11, w - .3, h - .26, .04, ry); tanda.add(m); });
+}
+papanTuju(-56.6, -21.4, 0, [['Menuju ke Masjid', 1], ['Menuju ke Pasar', 1]]); // dilihat dari tempat mula STA HB
+papanTuju(0, -25.4, 0, [['Menuju ke Masjid', 0], ['Menuju ke Pasar', 1]], 4.5); // dari jeti
+for (const x of [-46, -9]) papanTuju(x, -16.6, -Math.PI / 2, [['Menuju ke Masjid', x > -20 ? -1 : 0], ['Menuju ke Pasar', 0]], 2.9); // berjalan dari sekolah di tepi sungai
+papanTuju(0, -36.4, Math.PI, [['Menuju ke Pasar', -1]], 4.5); // balik dari masjid
+papanTuju(-25.6, -40.4, Math.PI / 2, [['Menuju ke Masjid', 1]]); // dari laluan bahtera
+
 // ---------- rimba dan bukit latar ----------
 tanah(-260, 260, -190, -114, M.rumput, false); tanah(-260, 260, 90, 150, M.rumput, false);
 for (let i = 0; i < 230; i++) { const x = -250 + rnd() * 500, b = rnd() < .72, r = 4 + rnd() * 5; add(new T.IcosahedronGeometry(r, 1), M.rimba, x, 1 + r * .3, b ? -124 - rnd() * 30 : 94 + rnd() * 20); }

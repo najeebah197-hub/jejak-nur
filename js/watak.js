@@ -17,13 +17,27 @@ function warnaKain(x, c, W3) {
     const k = lel ? C[1] : C[0] || (C[1] ? [241, 242, 250] : null), f = ss(.3, .7, lel ? lc : sp); if (k && f) for (let z = 0; z < 3; z++) d[i + z] += (k[z] * .985 - d[i + z]) * f; }
   x.putImageData(D, 0, 0); }
 const pecah = v => v - Math.floor(v), bungaK = (u, v) => { u *= 15; v *= 27; if (Math.floor(v) % 2) u += .5; const a = pecah(u) - .5, b = pecah(v) - .5, r = Math.hypot(a, b), t = Math.atan2(b, a); return r < .1 ? 2 : r < .3 + .08 * Math.cos(t * 5) ? 1 : 0; };
-function hiasK(c, k, q, p, u, v) { if (q > 2) return k; const cu = (a, f, e = [255, 255, 255]) => a.map((n, i) => n + (e[i] - n) * f); if (q === 1 || q === 2 && c.id === 11) { if (c.corak === 1) { const b = bungaK(u, v); if (b) k = b > 1 ? [250, 205, 90] : cu(k, .5); } if (c.corak === 2 && pecah(v * 22) < .22) k = cu(k, .55, [250, 215, 120]); }
+function hiasK(c, k, q, p, u, v) { if (q > 2) return k; if (q === 2 && c.pt) return kainPK(c.pt, k, u, v); const cu = (a, f, e = [255, 255, 255]) => a.map((n, i) => n + (e[i] - n) * f); if (q === 1 || q === 2 && c.id === 11) { if (c.corak === 1) { const b = bungaK(u, v); if (b) k = b > 1 ? [250, 205, 90] : cu(k, .5); } if (c.corak === 2 && pecah(v * 22) < .22) k = cu(k, .55, [250, 215, 120]); }
   if (p === 2) return k; const t = u - TGH[c.id][p ? 2 : 0]; if (q === 1 && v > .37) { if (c.kot && Math.abs(t) < (v - .38) * .42) k = [246, 247, 251]; if (c.tali != null && Math.abs(t) < .013 + Math.max(0, .5 - v) * .09 && v > (c.kot ? .39 : .375) && v < .555) k = rgb(c.tali); }
   if (c.ap != null && q > 0 && v > .1 && v < .43) { const e = p ? .47 - u : .165 - Math.abs(t); if (e > 0) k = e < .008 || v > .422 ? cu(rgb(c.ap), .5, [40, 25, 20]) : rgb(c.ap); } return k; }
+// uniform sekolah pada lukisan bersendi: kiraan yang sama seperti blok SERAGAM dalam pelorek
+const ssK = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const lmK = (a, b, x) => +(x > a && x < b);
+function kainPK(t, k, u, v) { const e = (z, f, w) => z.map((n, i) => n + (w[i] - n) * f), x = pecah((u - .5) / (t > 1 ? .105 : .098) + .5), y = pecah(v / (t > 1 ? .054 : .052)); if (t > 1) { const d = .5 * lmK(.1, .45, x) + .5 * lmK(.1, .45, y), c = Math.max(lmK(.57, .66, x), lmK(.8, .89, x), lmK(.57, .66, y), lmK(.8, .89, y)); return e(k.map(n => n * (1 - .34 * d)), .62 * c, [230, 237, 178]); } const d = .5 * lmK(.05, .5, x) + .5 * lmK(.05, .5, y), c = Math.max(lmK(.72, .79, x), lmK(.72, .79, y)); return e(k.map(n => n * (1.12 - .62 * d)), .5 * c, [158, 219, 184]); }
+function seragamK(x, c, W3, O) { const m = document.createElement('canvas'); m.width = W3; m.height = HT; const y_ = m.getContext('2d', { willReadFrequently: true }); y_.drawImage(TOPENG[c.id], 0, 0, W3, HT); const M = y_.getImageData(0, 0, W3, HT).data, A = x.getImageData(0, 0, W3, HT).data, D = x.createImageData(W3, HT), d = D.data, w = W3 / 3, lel = c.id === 12, tk = c.lb || 1, jh = c.jh || [0, .017], H = c.h == null ? null : rgb(c.h), Lc = rgb(c.l), P = new T.Vector4(), n = lel ? .04 : .056, id = c.id;
+  for (let p = 0; p < 3; p++) { lcSel(P, id, 73 + p); const at = (u, v) => { const i = Math.round(u * w), j = Math.round((1 - v) * HT); return i < 0 || i >= w || j < 0 || j >= HT ? -1 : (j * W3 + p * w + i) * 4; }, mr = o => o >= 0 && M[o] > 127 && M[o + 1] < 128, wS = P.w > 1, wT = wS ? P.w - 1 : P.w, tkf = a => tk < 1 ? wS ? tk + (1 - tk) * .4 : tk - .26 * ssK(.05, .21, Math.abs(a)) : 1, cy = .53 - (.53 - P.y) / tkf(P.x - wT), sk = Math.max(.6, Math.min(1, P.z / n));
+    for (let j = 0; j < HT; j++) for (let i = 0; i < w; i++) { const o = (j * W3 + p * w + i) * 4, u = i / w, v = 1 - j / HT; let q = o, sx = u, sy = v, tl = 1; if (tk < 1 && v < .53 && v > .2) { const e = ssK(0, .12, .53 - v), X = wT + (u - wT) / (wS ? 1 : 1 + .24 * e), Y = (tl = tkf(X - wT), v + (.53 - v) * (1 - tl)), z = at(X, Y); if (z >= 0 && (mr(z) || mr(at(X, Y + .007)))) { q = z; sx = X; sy = Y; } }
+      let k = [A[q], A[q + 1], A[q + 2]], al = A[q + 3]; const am = (a, b) => { const z = at(a, b); return z < 0 ? k : [A[z], A[z + 1], A[z + 2]]; }; if (al > 8) { const kl = lel ? Math.min(M[q + 1], M[q + 2]) > 127 : Math.min(M[q], M[q + 2]) > 127; if (kl && (tk < 1 || c.lc === 1 || c.lc === 2)) k = [241, 242, 250];
+        if (lel && v > .3 && v < .585 && !(P.x > 0 && Math.abs(u - P.x) < P.z && Math.abs(v - cy) < .04)) { const l = (.3 * O[q] + .59 * O[q + 1] + .11 * O[q + 2]) / 255, ld = [0, 1, 2, 3, 4, 5, 6, 7].some(r => { const z = at(u + Math.cos(r * .7854) * .022, v + Math.sin(r * .7854) * .0123); return z >= 0 && Math.min(M[z], M[z + 1]) > 127 && M[z + 2] < 128; }), f = Math.max(+ld * ssK(.07, .13, (O[q] - O[q + 2]) / 255) * ssK(.17, .23, l) * (1 - ssK(.44, .52, l)), Math.min(M[q], M[q + 1]) > 127 && M[q + 2] < 128 ? 1 - ssK(.5, .6, l) : 0), g = .72 + .32 * ssK(.2, .36, l); h = ssK(.21, .3, l), wr = Lc[1] > 204 ? [115 + 122 * h, 112 + 128 * h, 138 + 111 * h] : Lc.map(n => Math.min(255, n * g)); k = k.map((n, z) => n + (wr[z] - n) * f); }
+        if (H && v < .53 && mr(q)) { let h = 1, t = 1; for (let r = -1; r < 2; r++) { const a = r * .28, ex = Math.sin(a) / .558, ey = -Math.cos(a) * tl; if (!mr(at(sx + ex * jh[0], sy + ey * jh[0]))) h = 0; if (!mr(at(sx + ex * jh[1], sy + ey * jh[1]))) t = 0; } const l = (.3 * k[0] + .59 * k[1] + .11 * k[2]) / 255; if (h && !t && l > .35) k = H.map(z => z * Math.min(1.1, l / .93)); }
+        if (P.x > 0) { const dx = u - P.x, ey = v - cy, ex = dx * .558; if (tk < 1 && !c.lc && Math.abs(dx) < P.z * .68 && ey > -.034 && ey < .031) k = am(u, v + P.y - cy); if (c.lc === 1) { const r = Math.hypot(ex / sk, ey); if (r < .038) k = r > .0315 ? [31, 77, 56] : Math.abs(ex / sk) < .0185 && Math.abs(ey) < .0215 ? am(P.x + dx * .8, P.y + .0075 + ey * .8) : [247, 250, 251]; }
+          if (c.lc === 2 && Math.abs(dx) < P.z * 1.3 && ey > .028 && ey < .044) k = ey > .0425 || ey < .0295 ? Lc.map(z => z * .45) : Lc; if (c.lc === 3) { const a = Math.abs(ex / sk), b = ey - .051, t = Math.max(-b, a * 1.75 + b - .019); if (t < .003) k = t > 0 ? [41, 33, 20] : a < .002 && b > .003 && b < .011 ? [64, 51, 20] : [219, 184, 64]; } } }
+      d[o] = k[0]; d[o + 1] = k[1]; d[o + 2] = k[2]; d[o + 3] = al; } }
+  x.putImageData(D, 0, 0); }
 function lukisKain(c) { // c: { id, t tudung/songkok, b baju, k kain bawah, jubah, helm }
   const L = LUKISAN[c.id], w = L.w, W3 = w * 3, kv = document.createElement('canvas'); kv.width = W3; kv.height = HT; const x = kv.getContext('2d', { willReadFrequently: true }); if (IMG[c.id]) x.drawImage(IMG[c.id], 0, 0); if (c.km) tampal(x, c.id, 'l'); const lel = LELAKI.has(c.id);
   const warna = [c.t, c.jubah ? 0x2a2b34 : c.b, c.jubah ? 0x2a2b34 : c.k];
-  if (LANGKAH[c.id]) warnaKain(x, c, W3);
+  if (LANGKAH[c.id]) { const O = c.sg && x.getImageData(0, 0, W3, HT).data; warnaKain(x, c, W3); if (O) seragamK(x, c, W3, O); }
   else if (TOPENG[c.id] && warna.some(v => v != null)) {
     const m = document.createElement('canvas'); m.width = W3; m.height = HT; const y = m.getContext('2d', { willReadFrequently: true }); y.drawImage(TOPENG[c.id], 0, 0, W3, HT); const M = y.getImageData(0, 0, W3, HT).data, D = x.getImageData(0, 0, W3, HT), d = D.data, C = warna.map(v => v == null ? null : rgb(v));
     // rujukan terang kain asal: putih, kelabu, atau hitam (songkok yang ditukar kepada kopiah putih)
@@ -181,17 +195,66 @@ float bunga(vec2 p){p*=vec2(15.,27.);if(mod(floor(p.y),2.)>.5)p.x+=.5;p=fract(p)
 vec3 hias(vec3 k,float q,float d,float u){float y=v.y;if(q<1.5||lel<.5){if(corak>.5&&corak<1.5){float b=bunga(vec2(u,y));if(b>1.5)k=vec3(.98,.8,.35);else if(b>.5)k=mix(k,vec3(1.),.5);}if(corak>1.5&&fract(y*22.)<.22)k=mix(k,vec3(.98,.84,.47),.55);}
   if(d>2.5)return k;float t=u-(d<.5?tgh.x:d<1.5?tgh.y:tgh.z);if(q<1.5&&y>.37){if(kot>.5&&abs(t)<(y-.38)*.42)k=vec3(.965,.97,.985);if(cI.a>.5&&abs(t)<.013+max(0.,.5-y)*.09&&y>(kot>.5?.39:.375)&&y<.555)k=cI.rgb;}
   if(cA.a>.5&&y>.1&&y<.43){float e=d>1.5?.47-u:.165-abs(t);if(e>0.)k=e<.008||y>.422?mix(cA.rgb,vec3(.16,.1,.08),.5):cA.rgb;}return k;}
-vec2 gx,gy;vec4 satu(vec4 s){float u;vec2 q=sel(s,u);vec4 c=texture2DGradEXT(map,q,gx,gy);if(c.a<.02)return vec4(0.);vec3 a=c.rgb/c.a,m=texture2D(tpg,q).rgb;
+#ifdef SERAGAM
+uniform vec4 cH,lcA,lcB;uniform vec2 jH;uniform float petak,lcn,tk;
+float tkF(float d,float w){return tk<1.?w>1.?mix(tk,1.,.4):mix(tk,tk-.26,smoothstep(.05,.21,abs(d))):1.;}
+bool merahT(vec3 m){return m.r>.5&&m.g<.5;}
+float lcT(vec2 q,vec2 k){float t=0.;for(int i=0;i<8;i++){float a=float(i)*.7854;vec3 m=texture2D(tpg,q+vec2(cos(a),sin(a)*.558)*.022*k).rgb;t+=min(m.r,m.g)*(1.-m.b);}return t*.125;}
+float mrh(vec2 q,float k){float t=0.;for(int i=-3;i<4;i++){vec3 m=texture2D(tpg,q+vec2(float(i)*.0085*k,0.)).rgb;t+=m.r*(1.-m.g);}return t/7.;}
+float lm(float a,float b,float x){return smoothstep(a-.02,a+.02,x)*(1.-smoothstep(b-.02,b+.02,x));}
+vec3 kainP(vec3 k,float u){vec2 p=fract(vec2((u-.5)/(petak>1.5?.105:.098)+.5,v.y/(petak>1.5?.054:.052)));float f=1.-smoothstep(.25,.6,fwidth(v.y)/.05);
+  if(petak>1.5){float d=.5*lm(.1,.45,p.x)+.5*lm(.1,.45,p.y),c=max(max(lm(.57,.66,p.x),lm(.8,.89,p.x)),max(lm(.57,.66,p.y),lm(.8,.89,p.y)));return mix(k,mix(k*(1.-.34*d),vec3(.9,.93,.7),.62*c),f);}
+  float d=.5*lm(.05,.5,p.x)+.5*lm(.05,.5,p.y),c=max(lm(.72,.79,p.x),lm(.72,.79,p.y));return mix(k,mix(k*(1.12-.62*d),vec3(.62,.86,.72),.5*c),f);}
+#endif
+vec2 gx,gy;vec4 satu(vec4 s,vec4 pl){float u;vec2 q=sel(s,u);
+#ifdef SERAGAM
+  const vec2 KU=vec2(.125,.14894);
+  #define AMBIL(z) texture2DGradEXT(map,z,gx,gy)
+  //SG0
+float px=max(fwidth(v.y),.0005);vec2 q0=q;float tl=1.,fT=0.,wT=pl.w>1.?pl.w-1.:pl.w;vec2 z=q;if(tk<1.&&u>=0.&&v.y<.53&&v.y>.2){float dq=(u-wT)/(pl.w>1.?1.:1.+.24*smoothstep(.53,.41,v.y));tl=tkF(dq,pl.w);z=q+vec2(wT+dq-u,(.53-v.y)*(1.-tl))*KU;fT=smoothstep(.3,.6,max(mrh(z,KU.x),mrh(z+vec2(0.,.007)*KU,KU.x)));if(fT>.5)q=z;}
+#endif
+  vec4 c=texture2DGradEXT(map,q,gx,gy);
+#ifdef SERAGAM
+  if(fT>0.&&fT<1.)c=mix(AMBIL(q0),AMBIL(z),fT);
+#endif
+  if(c.a<.02)return vec4(0.);vec3 a=c.rgb/c.a,m=texture2D(tpg,q).rgb;
+#ifdef SERAGAM
+  float cyL=.53-(.53-pl.y)/tkF(pl.x-wT,pl.w);vec2 dL=vec2(u-pl.x,v.y-cyL);bool adL=pl.x>0.&&u>=0.;if((tk<1.||lcn>.5&&lcn<2.5)&&(lel>.5?min(m.g,m.b)>.5:min(m.r,m.b)>.5))a=vec3(.945,.95,.98);
+#endif
+
   if(m.r+m.g+m.b>.2){float rn=min(m.r,m.g)*(1.-m.b),sp=min(m.r,m.b)*(1.-m.g),lc=min(m.g,m.b)*(1.-m.r),l=dot(a,vec3(.3,.59,.11)),g=l<.14?.25:9.;vec3 w=a;
+    
+#ifdef SERAGAM
+    #define KAIN_(k) (petak>.5?kainP(k,u):k)
+#else
+    #define KAIN_(k) k
+#endif
     #define KN(cc,f,r) if(cc.a>.5)w=mix(w,min(r,vec3(1.)),smoothstep(.25,.7,f));
     KN(cT,m.r-rn-(lel>.5?sp:0.),cT.rgb*(lel>.5?.74+min(.26,l*1.34):min(min(1.12,l/.965),g)))
     KN(cB,m.g-rn-lc,hias(cB.rgb,1.,s.x,u)*min(min(1.12,l/.965),g))
-    KN(cK,m.b-sp-lc,hias(cK.rgb,2.,s.x,u)*min(min(1.12,l/ruj.x),g))
+    KN(cK,m.b-sp-lc,KAIN_(hias(cK.rgb,2.,s.x,u))*min(min(1.12,l/ruj.x),g))
     KN(cL,rn,cL.rgb*min(min(1.12,l/ruj.y),g))
     KN(cS,sp,cS.rgb*min(min(1.12,l/.5),g))
     vec4 z=lel>.5?cB:cT.a>.5?cT:vec4(.945,.95,.98,cB.a);if(z.a>.5)w=mix(w,z.rgb*.985,smoothstep(.3,.7,lel>.5?lc:sp));a=w;}
+#ifdef SERAGAM
+  if(lel>.5&&(u<0.||v.y>.3&&v.y<.585)&&!(adL&&abs(dL.x)<pl.z&&abs(dL.y)<.04)){vec3 o=c.rgb/c.a;float l=dot(o,vec3(.3,.59,.11)),ld=lcT(q,KU),f=max((u<0.?1.:smoothstep(.06,.16,ld))*smoothstep(.07,.13,o.r-o.b)*smoothstep(.17,.23,l)*(1.-smoothstep(.44,.52,l)),smoothstep(.3,.7,min(m.r,m.g)*(1.-m.b))*(1.-smoothstep(.5,.6,l)));a=mix(a,(u<0.&&ld<.42||cL.g>.8?mix(vec3(.45,.44,.54),vec3(.93,.94,.975),smoothstep(.21,.3,l)):cL.rgb*mix(.72,1.04,smoothstep(.2,.36,l))),f);}
+  if(cH.a>.5&&v.y<.53&&u>=0.&&merahT(m)){float h=1.,o=1.;for(int i=-1;i<2;i++){float t=float(i)*.28;vec2 e=vec2(sin(t)/.558,-cos(t)*tl)*KU;h=min(h,mrh(q+e*jH.x,KU.x));o=min(o,mrh(q+e*max(jH.y,jH.x+px*1.1),KU.x));}float l=dot(a,vec3(.3,.59,.11));a=mix(a,cH.rgb*min(1.1,l/.93),smoothstep(.3,.7,h)*(1.-smoothstep(.3,.7,o))*smoothstep(.2,.5,l));}
+  if(adL){vec2 e=vec2(dL.x*.558,dL.y);float sk=clamp(pl.z/(lel>.5?.04:.056),.6,1.);
+    if(tk<1.&&lcn<.5&&abs(dL.x)<pl.z*.68&&dL.y>-.034&&dL.y<.031){vec4 b=AMBIL(q0+vec2(0.,pl.y-cyL)*KU);a=b.rgb/max(b.a,.01);}
+    if(lcn>.5&&lcn<1.5){e.x/=sk;float r=length(e);if(r<.04){vec4 b=AMBIL(q0+vec2(-dL.x*.2,pl.y+.0075-cyL-dL.y*.2)*KU);a=abs(e.x)<.0185&&abs(e.y)<.0215?b.rgb/max(b.a,.01):vec3(.97,.98,.985);a=mix(a,vec3(.945,.95,.98),smoothstep(.032,.034,r));a=mix(a,vec3(.12,.3,.22),clamp((.0032+px*.5-abs(r-.0345))/px,0.,1.)*min(1.,.0064/px));}}
+    if(lcn>1.5&&lcn<2.5&&abs(dL.x)<pl.z*1.3&&e.y>.028&&e.y<.044)a=px<.0025&&(e.y>.0425||e.y<.0295)?cL.rgb*.45:cL.rgb;
+    if(lcn>2.5){e=vec2(e.x/sk,e.y-.051);float d=max(-e.y,abs(e.x)*1.75+e.y-.019);if(d<.003)a=d>0.?vec3(.16,.13,.08):abs(e.x)<.002&&e.y>.003&&e.y<.011?vec3(.25,.2,.08):vec3(.86,.72,.25);}}
+#endif
   if(KL_>.5){kelopak(a,M1_,u);kelopak(a,M2_,u);}return vec4(a*c.a,c.a);}
-void main(){if(v.y<ddk*.262)discard;gx=dFdx(v)*vec2(.125,.14894);gy=dFdy(v)*vec2(.125,.14894);vec4 c=satu(SA_);if(campur>.01)c=mix(c,satu(sB),campur);if(c.a<.3)discard;c.rgb/=c.a;vec3 k=pow(c.rgb,vec3(2.2))*cahaya;if(songsang>.5)k=balikACES(min(k*.96,vec3(.86)))/dedah*.6;gl_FragColor=vec4(k,smoothstep(.3,.8,c.a)*pudar);
+void main(){if(v.y<ddk*.262)discard;gx=dFdx(v)*vec2(.125,.14894);gy=dFdy(v)*vec2(.125,.14894);
+#ifndef SERAGAM
+  #define PA_ vec4(0.)
+  #define PB_ vec4(0.)
+#else
+  #define PA_ lcA
+  #define PB_ lcB
+#endif
+  vec4 c=satu(SA_,PA_);if(campur>.01)c=mix(c,satu(sB,PB_),campur);if(c.a<.3)discard;c.rgb/=c.a;vec3 k=pow(c.rgb,vec3(2.2))*cahaya;if(songsang>.5)k=balikACES(min(k*.96,vec3(.86)))/dedah*.6;gl_FragColor=vec4(k,smoothstep(.3,.8,c.a)*pudar);
   #include <colorspace_fragment>
   #include <fog_fragment>
 }`;
@@ -207,9 +270,13 @@ mukaSiap.then(() => { for (const k in HTX) isiH(k); });
 const MUATL = {}, TUNGGU = {};
 function muatL(id) { if (MUATL[id] || LANGKAH[id].a) return; MUATL[id] = 1; const s = document.createElement('script'); s.src = 'js/watak-' + id + '.js'; s.onerror = () => { s.remove(); setTimeout(() => { MUATL[id] = 0; }, 15000); }; document.head.appendChild(s); }
 function langkahSiap(id, a) { muatI(a).then(i => { if (!i) return; HELAI[id] = [i, null]; for (const k of [id, id + 'k']) if (HTX[k]) isiH(k); (TUNGGU[id] || []).forEach(f => f()); }); }
+const sisiL = j => j > 23 && j < 36 || j === 62 || j === 67 || j === 74;
+// uniform sekolah: kedudukan lencana dan tudung pada setiap sel helaian [x, y, separuh lebar, tengah tudung] x 1000. 0-59 melangkah, 60-69 berdiri, 70-72 melambai, 73-75 kad
+const LCN = {11:[600,469,56,508,596,469,52,504,592,471,56,504,592,469,56,500,592,471,56,500,592,471,56,500,592,473,56,500,592,473,56,500,596,469,52,504,596,469,52,504,596,469,52,504,596,469,52,500,520,464,56,500,520,464,56,496,520,467,56,500,520,467,56,496,520,469,56,500,520,464,56,496,520,464,56,500,520,464,56,500,520,467,56,496,516,467,60,496,520,467,56,500,520,464,56,500,420,471,52,484,412,469,52,480,396,471,44,480,388,471,44,480,396,471,44,472,412,473,52,480,424,473,56,484,412,473,52,480,396,467,52,480,384,467,48,480,396,467,52,476,412,471,52,480,-1000,0,0,492,-1000,0,0,488,-1000,0,0,488,-1000,0,0,492,-1000,0,0,488,-1000,0,0,492,-1000,0,0,492,-1000,0,0,492,-1000,0,0,492,-1000,0,0,492,-1000,0,0,488,-1000,0,0,492,-1000,0,0,508,-1000,0,0,508,-1000,0,0,504,-1000,0,0,500,-1000,0,0,500,-1000,0,0,500,-1000,0,0,500,-1000,0,0,500,-1000,0,0,500,-1000,0,0,500,-1000,0,0,504,-1000,0,0,508,592,469,56,500,520,467,56,496,388,471,44,480,-1000,0,0,492,-1000,0,0,500,592,471,56,500,516,471,52,496,388,475,44,480,-1000,0,0,488,-1000,0,0,500,592,471,56,500,516,471,52,496,-1000,0,0,488,594,470,56,500,388,472,45,479,-1000,0,0,503],12:[592,458,40,504,592,458,40,504,592,455,40,504,592,455,40,504,592,455,40,500,592,455,40,500,592,455,40,496,592,455,40,500,592,455,40,500,592,455,40,504,592,455,40,504,592,458,40,504,540,462,44,492,540,462,44,508,540,460,44,508,540,460,44,504,544,460,40,508,544,462,40,500,544,462,40,496,544,462,40,500,540,460,44,508,540,460,44,500,540,460,44,508,540,462,44,508,452,475,36,484,444,475,36,472,436,475,36,488,428,475,36,480,436,475,36,484,444,475,36,480,448,475,40,484,444,475,36,484,428,475,36,484,420,475,36,480,420,475,36,480,448,475,32,480,-1000,0,0,500,-1000,0,0,504,-1000,0,0,504,-1000,0,0,504,-1000,0,0,504,-1000,0,0,504,-1000,0,0,504,-1000,0,0,500,-1000,0,0,508,-1000,0,0,508,-1000,0,0,508,-1000,0,0,504,-1000,0,0,492,-1000,0,0,492,-1000,0,0,496,-1000,0,0,500,-1000,0,0,500,-1000,0,0,496,-1000,0,0,492,-1000,0,0,496,-1000,0,0,496,-1000,0,0,496,-1000,0,0,496,-1000,0,0,496,592,455,40,504,540,460,44,504,428,475,36,480,-1000,0,0,504,-1000,0,0,500,592,453,40,500,536,458,40,504,396,464,36,456,-1000,0,0,500,-1000,0,0,504,592,453,40,500,536,458,40,504,-1000,0,0,500,591,453,38,500,395,462,31,458,-1000,0,0,503]}, lcSel = (v, id, j) => { const a = LCN[id]; j *= 4; return v.set(a[j] / 1000, a[j + 1] / 1000, a[j + 2] / 1000, a[j + 3] / 1000 + (sisiL(j / 4) ? 1 : 0)); }, selLc = s => s.y < 0 ? 65 + s.x : s.x * 12 + s.y;
+const sragU = c => c.sg ? { cH: { value: w4(c.h) }, jH: { value: new T.Vector2(...(c.jh || [0, .017])) }, petak: { value: c.pt || 0 }, lcn: { value: c.lc || 0 }, tk: { value: c.lb || 1 }, lcA: { value: new T.Vector4() }, lcB: { value: new T.Vector4() } } : {};
 const w4 = v => { if (v == null) return new T.Vector4(0, 0, 0, 0); const c = rgb(v); return new T.Vector4(c[0] / 255, c[1] / 255, c[2] / 255, 1); };
-function bahanL(c) { const K_ = LANGKAH[c.id], L = LUKISAN[c.id], h = helaiT(c.id, c.km), n = v => ({ value: v }), j = RUJ[c.id] || RUJ[11], V4 = () => new T.Vector4(0, 0, 0, 0), u = { ...T.UniformsUtils.clone(T.UniformsLib.fog), map: n(h[0]), tpg: n(h[1]), yn: n(K_.y), asp: n(HX[2] / HX[3]), wh: n(TINGGI_W * 1.028), sA: n(V4()), sB: n(V4()), mt1: n(V4()), mt2: n(V4()), cT: n(w4(c.t)), cB: n(w4(c.b)), cK: n(w4(c.k)), cL: n(w4(c.l)), cS: n(w4(c.s)), cA: n(w4(c.ap)), cI: n(w4(c.tali)), ruj: n(new T.Vector4(j[2], j[3], 0, 0)), kulit: n(new T.Vector3(...L.kulit.map(v => v / 255))), tgh: n(new T.Vector3(...(TGH[c.id] || TGH[11]))), cahaya: CAHAYA_W, lel: n(+(c.id > 11)), corak: n(c.corak || 0), kot: n(+!!c.kot), pudar: n(1), dedah: n(1) }; for (const q of ['sudutQ', 'tb', 'th', 'condong', 'cdg', 'am', 'rn', 'ph', 'br', 'hdp', 'campur', 'songsang', 'kelip', 'ddk', 'trn', 'tdk']) u[q] = n(0);
-  const vs = '#include <common>\n#include <fog_pars_vertex>\n' + VL, m = new T.ShaderMaterial({ uniforms: u, vertexShader: vs, fragmentShader: FL, transparent: true, side: T.DoubleSide, fog: true, toneMapped: false }), ud = { ...u, sA: n(V4()), sudutQ: n(0), tb: n(0), th: n(0), hdp: n(0) }; return { m, u, ud, d: new T.ShaderMaterial({ uniforms: ud, vertexShader: vs, fragmentShader: FLB, side: T.DoubleSide }) }; }
+function bahanL(c) { const K_ = LANGKAH[c.id], L = LUKISAN[c.id], h = helaiT(c.id, c.km), n = v => ({ value: v }), j = RUJ[c.id] || RUJ[11], V4 = () => new T.Vector4(0, 0, 0, 0), u = { ...T.UniformsUtils.clone(T.UniformsLib.fog), map: n(h[0]), tpg: n(h[1]), yn: n(K_.y), asp: n(HX[2] / HX[3]), wh: n(TINGGI_W * 1.028), sA: n(V4()), sB: n(V4()), mt1: n(V4()), mt2: n(V4()), cT: n(w4(c.t)), cB: n(w4(c.b)), cK: n(w4(c.k)), cL: n(w4(c.l)), cS: n(w4(c.s)), cA: n(w4(c.ap)), cI: n(w4(c.tali)), ruj: n(new T.Vector4(j[2], j[3], 0, 0)), kulit: n(new T.Vector3(...L.kulit.map(v => v / 255))), tgh: n(new T.Vector3(...(TGH[c.id] || TGH[11]))), cahaya: CAHAYA_W, lel: n(+(c.id > 11)), corak: n(c.corak || 0), kot: n(+!!c.kot), pudar: n(1), dedah: n(1), ...sragU(c) }; for (const q of ['sudutQ', 'tb', 'th', 'condong', 'cdg', 'am', 'rn', 'ph', 'br', 'hdp', 'campur', 'songsang', 'kelip', 'ddk', 'trn', 'tdk']) u[q] = n(0);
+  const vs = '#include <common>\n#include <fog_pars_vertex>\n' + VL, m = new T.ShaderMaterial({ uniforms: u, defines: c.sg ? { SERAGAM: 1 } : {}, vertexShader: vs, fragmentShader: FL, transparent: true, side: T.DoubleSide, fog: true, toneMapped: false }), ud = { ...u, sA: n(V4()), sudutQ: n(0), tb: n(0), th: n(0), hdp: n(0) }; return { m, u, ud, d: new T.ShaderMaterial({ uniforms: ud, vertexShader: vs, fragmentShader: FLB, side: T.DoubleSide }) }; }
 // bingkai ikut rentak langkah: lukisan asal memegang masa paling lama, bingkai perantaraan melicinkannya
 const bingkaiL = f => { const s = (f / 6.28318 % 1 + 1) % 1 * 4, i = Math.floor(s), t = s - i; return (i * 3 + (t < .14 ? 0 : t < .5 ? 1 : t < .86 ? 2 : 3)) % 12; };
 // graduan: 0 menghulur dua tangan, 1 menatang trofi. Sel tambahan pada helaian (10-15); Azhar memegang trofi dengan lukisan berdiri asalnya
@@ -219,7 +286,7 @@ const MTK = { 12: [,, [[.304, .697, .052, .04]]], 21: [[[.364, .709, .07, .038],
 function arahL(u, q, n, bk, a) { const d = Math.abs(n), o = LANGKAH[q.c.id].o; u.sA.value.set(d, bk, n > 0 ? 1 : 0, bk < 0 ? .0155 : o[d][bk]); if (bk < 0 && q.gaya != null) { const g = gayaG(q, d); if (g) u.sA.value.x = g; } u.hdp.value = [0, .7, 1, .7, 0][d] * (n > 0 ? -1 : 1); u.tb.value = a; u.th.value = Math.max(-.8, Math.min(.8, a + (q.toleh || 0))); }
 function hadapL(q, hd, cam) { const l = q.l, u = l.u, e = cam.matrixWorld.elements, ke = cam.isOrthographicCamera ? Math.atan2(e[8], e[10]) : Math.atan2(e[12] - q.x, e[14] - q.z); u.sudutQ.value = ke; const h = sdt(hd - ke); let a = l.n == null ? 9 : sdt(h - l.n * Math.PI / 4), bk = l.jalan ? bingkaiL(u.ph.value) : -1;
   if (Math.abs(a) > .47 || l.bk < 0 !== bk < 0 || l.gaya !== q.gaya) { l.gaya = q.gaya; if (l.n != null && l.lama) { u.sB.value.copy(l.lama); l.pd = .045; } if (Math.abs(a) > .47) { l.n = Math.round(h / (Math.PI / 4)); if (l.n === -4) l.n = 4; a = sdt(h - l.n * Math.PI / 4); } }
-  l.bk = bk; u.campur.value = Math.max(0, l.pd / .045); arahL(u, q, l.n, bk, a); if (Math.abs(l.n) === 4) u.sA.value.z = 0; l.lama = (l.lama || new T.Vector4()).copy(u.sA.value); u.condong.value = q.miring || 0; const m = q.gaya != null || Math.abs(l.n) === 2 && q.c.id > 18 && q.c.id < 22 ? null : /* bercermin mata: tidak berkelip dari sisi */ mataK(q.c, Math.abs(l.n)); m ? u.mt1.value.set(...m[0]) : u.mt1.value.set(0, 0, 0, 0); m?.[1] ? u.mt2.value.set(...m[1]) : u.mt2.value.set(0, 0, 0, 0); }
+  l.bk = bk; u.campur.value = Math.max(0, l.pd / .045); arahL(u, q, l.n, bk, a); if (Math.abs(l.n) === 4) u.sA.value.z = 0; if (u.lcA) { lcSel(u.lcA.value, q.c.id, selLc(u.sA.value)); if (l.pd > 0) lcSel(u.lcB.value, q.c.id, selLc(u.sB.value)); } l.lama = (l.lama || new T.Vector4()).copy(u.sA.value); u.condong.value = q.miring || 0; const m = q.gaya != null || Math.abs(l.n) === 2 && q.c.id > 18 && q.c.id < 22 ? null : /* bercermin mata: tidak berkelip dari sisi */ mataK(q.c, Math.abs(l.n)); m ? u.mt1.value.set(...m[0]) : u.mt1.value.set(0, 0, 0, 0); m?.[1] ? u.mt2.value.set(...m[1]) : u.mt2.value.set(0, 0, 0, 0); }
 const sebelumL = q => (r, s, cam) => { const e = q.o.matrixWorld.elements, u = q.l.u; q.x = e[12]; q.z = e[14]; hadapL(q, Math.atan2(e[8], e[10]), cam); u.songsang.value = r.getRenderTarget() ? 1 : 0; u.dedah.value = r.toneMappingExposure; q.l.m.uniformsNeedUpdate = true; };
 const bayangL = q => (r, ob, cam, sc, g, bd) => { const e = q.o.matrixWorld.elements, c = sc.matrixWorld.elements, u = q.l.ud, ke = Math.atan2(c[8], c[10]), h = sdt(Math.atan2(e[8], e[10]) - ke); let n = Math.round(h / (Math.PI / 4)); u.sudutQ.value = ke; arahL(u, q, n, q.l.jalan ? bingkaiL(u.ph.value) : -1, sdt(h - n * Math.PI / 4)); bd.uniformsNeedUpdate = true; };
 // ---------- duduk: badan lukisan di atas, peha, lutut, betis dan kasut dalam bentuk 3D supaya orang yang duduk tidak kelihatan seperti kepingan kertas ----------
@@ -231,15 +298,16 @@ function geoDuduk(id, tg) { // tg: tinggi pinggul dari lantai
   const tiub = (L, bh, x0 = 0) => { for (let tp = 0; tp < 2; tp++) { const o = P.length / 3, S = 14, M = L.length; L.forEach(([y, z, rx, rt], i) => { const p = L[Math.max(0, i - 1)], q = L[Math.min(M - 1, i + 1)]; let dy = q[0] - p[0], dz = q[1] - p[1]; const h = Math.hypot(dy, dz) || 1; dy /= h; dz /= h; const hj = i === 0 ? -1 : i === M - 1 ? 1 : 0; for (let k = 0; k <= S; k++) { const t = k / S * 6.28318, c = Math.cos(t), s = Math.sin(t), ny = dz * s, nz = -dy * s; n.set(c / rx, ny / rt, nz / rt); if (hj) n.normalize().multiplyScalar(.6).add(a.set(0, dy * hj, dz * hj)); n.normalize(); P.push(x0 + c * rx, y + ny * rt, z + nz * rt); N.push(n.x, n.y, n.z); B.push(bh); TP.push(tp); } });
       for (let i = 0; i < M - 1; i++) for (let k = 0; k < S; k++) { const u = o + i * (S + 1) + k, v = u + S + 1; I.push(u, u + 1, v, v, u + 1, v + 1); } for (const i of [0, M - 1]) { const c = P.length / 3, l = L[i], e = i ? 1 : -1, r = L[i ? M - 2 : 1], h = Math.hypot(l[0] - r[0], l[1] - r[1]) || 1; P.push(x0, l[0], l[1]); N.push(0, (l[0] - r[0]) / h, (l[1] - r[1]) / h); B.push(bh); TP.push(tp); for (let k = 0; k < S; k++) { const u = o + i * (S + 1) + k; e > 0 ? I.push(u, u + 1, c) : I.push(u + 1, u, c); } } } };
   const lengk = (h, z, r, bawah, rx, rx2, rt2) => { const L = [[.005, -.12, rx * .8, r * .7], [0, -.08, rx, r]]; for (let i = 0; i <= 5; i++) { const t = i / 5 * 1.45; L.push([-.075 + .075 * Math.cos(t) + 0, z - .075 + .075 * Math.sin(t) + .0, rx + (rx2 - rx) * i / 9, r + (rt2 - r) * i / 9]); } L.push([-h * .55, z + .012, rx + (rx2 - rx) * .8, rt2], [-h + bawah, z + .02, rx2, rt2]); return L; };
-  if (labuh) tiub(lengk(tg, .27, .092, .06, .205, .19, .085), 1); else for (const s of [-1, 1]) tiub(lengk(tg, .27, .085, .055, .09, .07, .068), 1, s * .095);
+  if (labuh) tiub(lengk(tg, .25, .092, .15, .205, .175, .085), 1); else for (const s of [-1, 1]) tiub(lengk(tg, .25, .085, .125, .09, .072, .068), 1, s * .095);
   if (bj) tiub(labuh ? [[.012, -.12, .2, .08], [.012, -.06, .222, .103], [.006, .1, .222, .104], [0, .2, .216, .1]] : [[.012, -.12, .18, .08], [.012, -.06, .2, .1], [.006, .08, .202, .1], [0, .17, .2, .097]], 0);
-  for (const s of [-1, 1]) { const y = -tg + .045, z = .30; tiub([[y, z - .085, .03, .025], [y + .004, z - .06, .052, .042], [y, z, .058, .044], [y - .008, z + .07, .056, .036], [y - .012, z + .105, .034, .024]], 2, s * .092); }
+  for (const s of [-1, 1]) { const x = s * .094, y = -tg + .062, z = .3; tiub([[-tg + .2, .262, .04, .04], [-tg + .13, .268, .042, .042], [-tg + .07, .272, .046, .046]], 3, x); // buku lali berstoking
+    tiub([[y, z - .1, .034, .034], [y + .008, z - .07, .058, .056], [y + .004, z, .066, .056], [y - .006, z + .085, .068, .046], [y - .012, z + .13, .044, .032]], 2, x); tiub([[-tg + .016, z - .105, .05, .014], [-tg + .016, z, .07, .016], [-tg + .016, z + .09, .073, .016], [-tg + .016, z + .142, .046, .014]], 3, x); } // kasut dan tapaknya
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('bhn', new T.Float32BufferAttribute(B, 1)); g.setAttribute('tepi', new T.Float32BufferAttribute(TP, 1)); g.setIndex(I); return GD[kk] = g; }
 const VD = `attribute float bhn,tepi;varying vec3 vK,vN;varying float vT;uniform vec3 kol[3];void main(){mat4 mm=modelMatrix;
   #ifdef USE_INSTANCING
   mm=modelMatrix*instanceMatrix;
   #endif
-  vK=bhn<.5?kol[0]:bhn<1.5?kol[1]:kol[2];vT=tepi;vN=mat3(mm)*normal;vec4 mvPosition=viewMatrix*mm*vec4(position+normal*tepi*.012,1.);gl_Position=projectionMatrix*mvPosition;
+  vK=bhn<.5?kol[0]:bhn<1.5?kol[1]:bhn<2.5?kol[2]:vec3(.95,.92,.87);vT=tepi;vN=mat3(mm)*normal;vec4 mvPosition=viewMatrix*mm*vec4(position+normal*tepi*.012,1.);gl_Position=projectionMatrix*mvPosition;
   #include <fog_vertex>
 }`, FD = `#include <common>
 #include <fog_pars_fragment>
@@ -287,7 +355,7 @@ function gerak(o, dt, v = 0, aksi) {
   u.tl = L1(u.tl, had(av * .11, .5) + (v < .4 && !aksi ? u.lk : 0), 7); q.toleh = u.tl; q.miring = had(av * v * .006, .1);
   // [bahu 1, siku 1, bahu 2, siku 2]. Bahu bergerak seperti spring dan siku menyusul sedikit lewat, jadi tangan tidak bergerak sebagai sebatang kayu.
   if (q.c.id > 20) q.gaya = aksi === 'terima' ? 0 : aksi === 'julang' ? 1 : null;
-  const t = u.t, sn = Math.sin, sasar = { tabik: [1.36, 1.2 + sn(t * 7.4) * .42, 0, 0], terima: [.98, .42 + sn(t * 8) * .09, 0, 0], julang: [1.62 + sn(t * 2.4) * .06, 1.02 + sn(t * 2.4 + .8) * .08, 1.4 + sn(t * 5.2) * .16, 1.2 + sn(t * 5.2 - .9) * .3], cakap: [.34 + sn(t * 1.7) * .14, .95 + sn(t * 2.3 + .6) * .4, .26 + sn(t * 1.3 + 2) * .12, .7 + sn(t * 1.9 + 2.6) * .4] }[q.c.id === 15 || q.c.id > 20 || lb ? '' : aksi], [a1, b1, a2, b2] = sasar || [0, 0, 0, 0], ds = Math.min(dt, .034);
+  const t = u.t, sn = Math.sin, sasar = { tabik: [1.36, 1.2 + sn(t * 7.4) * .42, 0, 0], terima: [.98, .42 + sn(t * 8) * .09, 0, 0], julang: [1.62 + sn(t * 2.4) * .06, 1.02 + sn(t * 2.4 + .8) * .08, 1.4 + sn(t * 5.2) * .16, 1.2 + sn(t * 5.2 - .9) * .3], cakap: [.34 + sn(t * 1.7) * .14, .95 + sn(t * 2.3 + .6) * .4, .26 + sn(t * 1.3 + 2) * .12, .7 + sn(t * 1.9 + 2.6) * .4] }[q.c.id === 15 || q.c.id > 20 || lb || q.c.lb ? '' : aksi], [a1, b1, a2, b2] = sasar || [0, 0, 0, 0], ds = Math.min(dt, .034);
   for (const [k, a, b] of [[1, a1, b1], [2, a2, b2]]) { const l = 'l' + k, s = 's' + k, g = 'g' + k; u[s] = (u[s] || 0) + ((a - u[l]) * 95 - (u[s] || 0) * 13.5) * ds; u[l] = dt > .3 ? a : Math.max(0, u[l] + u[s] * ds); u[g] = L1(u[g] || 0, b, dt > .3 ? 99 : 7.5); U['ang' + k].value = u[l]; U['bk' + k].value = u[g]; }
   q.miring += (u.my = L1(u.my || 0, aksi === 'tabik' ? .022 + sn(t * 7.4 + .5) * .012 : aksi === 'cakap' ? sn(t * 1.3) * .016 : aksi === 'julang' ? sn(t * 2.4) * .03 : 0, 6));
   U.tdk.value = L1(U.tdk.value, aksi === 'baca' ? .16 : aksi === 'hafal' ? .05 + Math.sin(u.t * 2.1) * .06 : aksi === 'tabik' ? .06 : 0, 8); U.cdg.value = L1(U.cdg.value, ky ? .2 : 0, 8);
@@ -299,6 +367,15 @@ function gerak(o, dt, v = 0, aksi) {
 // BERKACA: siapa yang memakai cermin mata, di sekolah dan juga semasa konvokesyen. Lukisan asal 12 dan 21 berkaca mata, 11, 13, 22 dan 23 tidak; km: 1 menukarnya.
 const BERKACA = new Set(['l0', 'p1', 'p3']), kacaM = (j, c) => BERKACA.has(j) === (c.id === 12 || c.id === 21) ? c : { ...c, km: 1 };
 const LACE = [0x9b7fd0, 0x3f7fca, 0x8d939c, 0x7d4a34], WATAK = {}; LACE.forEach((l, i) => { WATAK['l' + i] = i === 3 ? { id: 12 } : { id: 12, l }; WATAK['p' + i] = i ? { id: 11, l } : { id: 11 }; if (i === 1) WATAK.l4 = { id: 13 }; if (i === 3) WATAK.l5 = { id: 13, b: 0x7cc0ee, k: 0x7cc0ee }; }); for (const j in WATAK) WATAK[j] = kacaM(j, WATAK[j]);
+// uniform pelajar mengikut sekolah, daripada lukisan cikgu. l lace, k kain atau seluar, pt petak (1 hijau tua, 2 hijau muda), h jalur tudung, jh jarak jalur, lb tudung labuh, lc lencana (1 bulat, 2 poket berjalur tanpa lencana, 3 dengan pin), km tukar cermin mata. STA HB kekal memakai WATAK.
+const PUTIH_S = 0xeef0f8, BJL = (l, k, x) => ({ id: 12, sg: 1, l, k, ...x }), BJP = (k, x) => ({ id: 11, sg: 1, l: PUTIH_S, k, ...x }), CM = { km: 1 };
+const SERAGAM = {
+  ripad: { p: [{}, CM, {}, {}, CM].map(m => BJP(0x315745, { h: 0x24583f, jh: [.011, .024], lb: .77, lc: 1, ...m })) },
+  suam: { p: [{}, {}, CM, {}, CM].map(m => BJP(0x6d9f68, { pt: 2, h: 0x3a8a56, jh: [.011, .03], lb: .77, ...m })) },
+  sab: { l: [{}, CM, {}].map(m => BJL(PUTIH_S, 0x282e40, { lc: 3, ...m })), p: [{}, CM].map(m => BJP(0x6b7b44, m)) },
+  sat: { l: [{}, CM, {}].map(m => BJL(0x2a2c36, 0x2c334c, m)), p: [{}, CM].map(m => BJP(0x33583f, { h: 0x25262e, jh: [0, .018], ...m })) },
+  mib: { l: [{}, CM, {}].map(m => BJL(PUTIH_S, 0x2d3653, m)), p: [CM, {}].map(m => BJP(0x2d8560, { pt: 1, ...m })) },
+  sash: { l: [[0x2c8fe4], [0x8a3fbe], [0x2c8fe4, CM], [0x8a3fbe, CM], [0x2c8fe4]].map(([l, m]) => BJL(l, 0x29375b, { lc: 2, ...m })) } };
 const SONGKET = { biru: 4, merah: 5, hijau: 6, petak: 8 };
 const guruL = (i, baju, sinjang) => ({ muka: 'm' + i, baju, bawah: baju, sinjang: SONGKET[sinjang], guru: 1 }), guruP = (i, baju, tudung, x = {}) => ({ w: 1, guru: 1, muka: 'w' + i, baju, bawah: baju, tudung, ...x });
 const lelaki = (i, baju, x = {}) => ({ muka: 'm' + i, baju, bawah: 0x55585c, ...x }), wanita = (i, baju, tudung, x = {}) => ({ w: 1, muka: 'w' + i, baju, bawah: baju, tudung, ...x });
@@ -307,7 +384,7 @@ for (const k in GURU) GURU[k].muka = (GURU[k].w ? 'w' : 'm') + { biru: 0, putih:
 // ---------- hadirin konvokesyen: guru-guru dan ibu bapa. Setiap orang dilukis mengikut arah sendiri, menoleh ke arah graduan, bernafas dan berkelip pada masa yang berbeza ----------
 const TETAMU = [[GURU.hijau, GURU.kurta, { id: 13, b: 0x7cc0ee, k: 0x7cc0ee }, { id: 12, b: 0x33353f, k: 0x33353f, l: 0x33353f, kot: 1, tali: 0x9c2f3f }, { id: 13, b: 0x8a2f45, k: 0x8a2f45, s: 0xc79a3d }], [GURU.krim, GURU.merah, { id: 11, t: 0xd9a93c, b: 0x7b7a2c, k: 0xc98a2b, l: 0x5f5e20, corak: 1 }, { id: 11, t: 0xe9e0f7, b: 0x7d62b0, k: 0x7d62b0, l: 0x5a4486 }, { id: 11, t: 0xf3d9df, b: 0x2f8b98, k: 0x2f8b98, l: 0x1f6670, corak: 2 }]];
 const KERUSI = []; for (let r = 0; r < 4; r++) for (let k = 0; k < 5; k++) for (const s of [-1, 1]) KERUSI.push([s * (3.4 + k * 1.7), -20 + r * 3.4, s > 0 ? 1 : 0, (k + r * 2) % 5, Math.sin(r * 7.3 + k * 3.1 + s) * .13]); // [x, z, sisi lelaki atau perempuan, rupa, serong sedikit]
-const DUDUK_H = .365; // tinggi pinggul di atas kerusi majlis
+const DUDUK_H = .47; // tinggi pinggul di atas kerusi majlis
 function hadirin() {
   const g = new T.Group(); g.userData.im = []; TETAMU.forEach((b, s) => b.forEach((c0, i) => { const c = padan(c0), d = KERUSI.filter(k => k[2] === s && k[3] === i), l = bahanL(c), mt = LANGKAH[c.id].mt, nol = [0, 0, 0, 0], u = Object.assign(l.u, { MT: { value: [0, 1, 2].flatMap(n => [0, 1].map(e => new T.Vector4(...(mt[n]?.[e] || nol)))) }, pandang: { value: new T.Vector3() }, masa: { value: 0 }, sorak: { value: 0 } });
     u.ddk.value = 1; u.trn.value = (.512 - DUDUK_H - .02) / u.wh.value; u.sA.value.w = .0155; l.m.defines = { HADIR: 1 }; const dm = new T.ShaderMaterial({ uniforms: u, defines: { HADIR: 1 }, vertexShader: l.d.vertexShader, fragmentShader: FLB, side: T.DoubleSide }), md = bahanD(c), a = new T.InstancedMesh(GEO_L, l.m, d.length), k = new T.InstancedMesh(geoDuduk(c.id, DUDUK_H), md, d.length);
