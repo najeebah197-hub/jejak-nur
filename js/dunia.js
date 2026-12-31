@@ -69,14 +69,18 @@ function win(x, y, z, w, h, ry = 0) { // tingkap lengkung bercahaya dengan bingk
 const walk = [], solid = [], land = []; // [x0,x1,z0,z1]
 const W = (x0, x1, z0, z1) => walk.push([x0 + OX, x1 + OX, z0, z1]);
 const K = (x, z, w, d, h = 6) => solid.push([x + OX - w / 2, x + OX + w / 2, z - d / 2, z + d / 2, h]);
+const TANAH = []; // tepi lantai yang sebaris dengan tepi tanah dijulurkan 5 cm supaya dindingnya tidak berkelip
 function tanah(x0, x1, z0, z1, m = M.rumput, jalan = true) {
+  TANAH.push([x0 + OX, x1 + OX, z0, z1]);
   B(m, (x0 + x1) / 2, -1, (z0 + z1) / 2, x1 - x0, G + 1, z1 - z0); (jalan ? walk : land).push([x0 + OX, x1 + OX, z0, z1]);
 }
 const LAPIK = []; // lantai yang bertindih dinaikkan 2 cm setiap lapis supaya tidak berkelip
 function lapik(x0, x1, z0, z1, m = M.jalan, y = .04) {
   const a = x0 + OX, b = x1 + OX; let naik = true;
   while (naik) { naik = false; for (const q of LAPIK) if (q[4] !== m && a < q[1] && b > q[0] && z0 < q[3] && z1 > q[2] && Math.abs(q[5] - y) < .0195) { y = q[5] + .02; naik = true; } }
-  LAPIK.push([a, b, z0, z1, m, y]); B(m, (x0 + x1) / 2, G - .2, (z0 + z1) / 2, x1 - x0, .2 + y, z1 - z0);
+  LAPIK.push([a, b, z0, z1, m, y]);
+  const e = [0, 0, 0, 0], v = [a, b, z0, z1]; for (const t of TANAH) if (a < t[1] && b > t[0] && z0 < t[3] && z1 > t[2]) for (let i = 0; i < 4; i++) if (Math.abs(v[i] - t[i]) < .02) e[i] = .05;
+  x0 -= e[0]; x1 += e[1]; z0 -= e[2]; z1 += e[3]; B(m, (x0 + x1) / 2, G - .2, (z0 + z1) / 2, x1 - x0, .2 + y, z1 - z0);
 }
 function titi(x0, x1, z0, z1) { // titian kayu
   const w = x1 - x0, d = z1 - z0; W(x0, x1, z0, z1);
@@ -131,7 +135,7 @@ papan('Kampong Ayer', 0, G + 4, 27, 5, 1.1, 0); papan('Kampong Ayer', 0, G + 4, 
 tanah(-72, 72, -46, -14); tanah(-72, -44, -112, -46); tanah(44, 72, -112, -46); tanah(-26, 26, -112, -62);
 B(M.batu, 0, -1, -13.8, 144, G + 1.25, .8); titi(-3, 3, -14, -6);
 lapik(-72, 72, -19, -14, M.batu); lapik(-4, 4, -46, -19, M.batu); lapik(4, 68, -33, -27, M.batu); lapik(-24, 4, -44, -40, M.batu);
-tanah(-4, 4, -62, -46, M.marmar); for (const s of [-1, 1]) { B(M.putih, s * 3.8, G, -54, .35, .9, 16); K(s * 3.9, -54, .4, 16, 1); }
+tanah(-4, 4, -62, -46, M.marmar); for (const s of [-1, 1]) { B(M.putih, s * 3.84, G - .06, -54, .42, .96, 16); K(s * 3.9, -54, .4, 16, 1); }
 for (let x = -66; x <= 66; x += 12) if (Math.abs(x) > 4) { lampu(x, -15.5); if (x > -20 && x < 20) kelapa(x === -6 ? -9 : x + 5, -21); }
 for (const z of [-24, -36]) { lampu(-4.6, z); lampu(4.6, z); }
 for (const [x, z] of [[56, -52], [62, -70], [52, -88], [64, -100], [-14, -30]]) pokok(x, z, 1 + rnd() * .5);
