@@ -3,8 +3,8 @@ const GAS = /^https?:\/\/\S+$/.test(window.JEJAK?.GAS_URL || '') && !/GANTI|XXXX
 const ST = { baca(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, tulis(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
 const uid = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => (b % 36).toString(36)).join('');
-async function api(a, d = {}) { // text/plain supaya tiada semakan CORS awal
-  const c = new AbortController(), h = setTimeout(() => c.abort(), 25000);
+async function api(a, d = {}, had = 25000) { // text/plain supaya tiada semakan CORS awal
+  const c = new AbortController(), h = setTimeout(() => c.abort(), had);
   try { const r = await fetch(GAS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: a, ...d }), signal: c.signal }), j = await r.json(); if (!j.success) throw Object.assign(new Error(j.message || 'Ralat pelayan'), { code: j.code || 'RALAT' }); return j; } finally { clearTimeout(h); }
 }
 const TL = { id: ST.baca('jejaknur-id') || uid(), kod: ST.baca('jejaknur-kod', ''), mod: 'bebas', sah: false, rakan: new Map(), mesej: [], akhir: 0, baru: 0, w: new Map(), notis: null, nb: 0, status: '' };
@@ -22,7 +22,14 @@ async function hantar() {
   sedangH = true; try { await api('jawapan', { kod: TL.kod, b: kelompok.b, r: kelompok.r }); kelompok = null; ST.tulis('jejaknur-kelompok', null); sedangH = false; statusT(); if (giliran.length) jadual(500); }
   catch { sedangH = false; statusT(); jadual(20000 + Math.random() * 10000); } // kelompok yang sama dihantar semula; pelayan menolak pendua
 }
-addEventListener('online', () => { jadual(1000); hantarSijil(); });
+// ---------- kemajuan kepada guru: watak, level dan stesen yang sudah dijawab. Dihantar apabila berubah, dan sekali setiap kali masuk ----------
+let majuT, majuA = '', majuMati = false; const jadualMaju = (ms = 3000) => { if (!GAS || majuMati) return; clearTimeout(majuT); majuT = setTimeout(hantarMaju, ms); };
+const dataMaju = () => ({ nama: P.nama, w: P.jantina, topik: bmS(DATA.topik?.nama) || 'Topik asal', lv: [1, 2, 3, 4].map(n => diLevel(n).reduce((a, s) => [a[0] + dapatS(s), a[1] + s.stesen.length], [0, 0])), uni: UNI.filter(u => P.skor[u.id] >= DATA.lulus).map(u => [namaU(u, 'bm'), P.skor[u.id]]) });
+async function hantarMaju() {
+  if (majuMati || !main || !P.nama || !TL.sah) return; const d = dataMaju(), s = TL.id + TL.kod + JSON.stringify(d); if (s === majuA) return;
+  try { await api('kemajuan', { kod: TL.kod, id: TL.id, ...d }); majuA = s; } catch (e) { if (e.code === 'TINDAKAN') majuMati = true; else jadualMaju(25000 + Math.random() * 15000); } // pelayan lama belum mengenali tindakan ini
+}
+addEventListener('online', () => { jadual(1000); hantarSijil(); jadualMaju(2000); });
 // ---------- sijil kepada guru: butiran disimpan dahulu, gambar dilukis semula semasa menghantar ----------
 let sijilT, sedangS = null; const tambahSijil = d => ST.tulis('jejaknur-sijil', [...ST.baca('jejaknur-sijil', []), d].slice(-10));
 const hantarSijil = () => sedangS ||= (async () => {
@@ -86,5 +93,5 @@ let hantarM = false; async function hantarMesej(x) { x = x.trim(); if (!x || han
 $('#frasa').replaceChildren(...FRASA.map(f => { const b = el('button', null, 'lain'); b.dataset.t = f; b.type = 'button'; b.onclick = () => hantarMesej(f); return b; }));
 $('#taip').onsubmit = async e => { e.preventDefault(); const i = $('#smX'); if (await hantarMesej(i.value)) i.value = ''; };
 $('#sem').onclick = bukaSembang;
-async function masukKelas(nama, kod) { const j = await api('masuk', { kod, id: TL.id, nama }); TL.kod = j.kod; TL.mod = j.mod; TL.sah = true; TL.akhir = j.masa - 6e5; ST.tulis('jejaknur-kod', TL.kod); }
+async function masukKelas(nama, kod) { const j = await api('masuk', { kod, id: TL.id, nama }); TL.kod = j.kod; TL.mod = j.mod; TL.sah = true; TL.akhir = j.masa - 6e5; ST.tulis('jejaknur-kod', TL.kod); jadualMaju(4000); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && TL.sah) segerak(); });
