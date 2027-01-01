@@ -115,7 +115,13 @@ ${PW_}uniform float songsang,kelip,dedah,hantu;uniform vec4 mt1,mt2;uniform vec3
 vec3 balikACES(vec3 y){y=mat3(.643038,.059269,.005962,.311187,.931436,.063929,.045775,.009295,.930118)*y;y=clamp(y,0.,.96);vec3 a=.983729*y-1.,b=.4329510*y-.0245786,c=.238081*y+.000090537;vec3 x=(-b-sqrt(max(b*b-4.*a*c,0.)))/(2.*a);return max(mat3(1.76474,-.147028,-.0363368,-.675778,1.160252,-.162437,-.0889640,-.0132240,1.198773)*x,0.);}
 void kelopak(inout vec3 c,vec4 m){vec2 d=(v-m.xy)/(m.zw*vec2(1.28,1.2));float r=dot(d,d);if(r<1.){c=mix(c,kulit,smoothstep(1.,.86,r));vec2 e=(v-m.xy)/m.zw;float g=abs(e.y+.35-e.x*e.x*.42);c=mix(c,vec3(.17,.08,.07),smoothstep(.2,.1,g)*step(abs(e.x),1.));}}
 void main(){${POTONG}${AMBIL}if(c.a<.3)discard;c.rgb/=max(c.a,.001);if(kelip>.5&&vw<.5){kelopak(c.rgb,mt1);kelopak(c.rgb,mt2);}
-  vec3 k=pow(c.rgb,vec3(2.2))*cahaya;if(songsang>.5)k=balikACES(min(k*.96,vec3(.86)))/dedah*.6;gl_FragColor=vec4(k,smoothstep(.3,.8,c.a)*(hantu>0.?hantu:1.));
+  
+#ifdef JP
+  {float l=dot(c.rgb,vec3(.3,.59,.11)),f=smoothstep(.02,.06,c.b-c.r)*smoothstep(.13,.19,l)*(1.-smoothstep(.5,.62,l));c.rgb=mix(c.rgb,vec3(.955,.965,.985)*mix(.66,1.,smoothstep(.15,.27,l)),f);
+  f=smoothstep(.13,.09,c.r-c.g)*smoothstep(.07,.12,c.r-c.b)*smoothstep(.3,.45,l);c.rgb=mix(c.rgb,vec3(.93,.94,.96)*min(1.,.45+l*.62),f);
+  if(v.y>.78){f=smoothstep(.16,.28,c.r-c.g)*(1.-smoothstep(.3,.42,c.g));c.rgb=mix(c.rgb,vec3(.955,.965,.985)*mix(.72,1.,smoothstep(.3,.72,c.r)),f);}}
+#endif
+vec3 k=pow(c.rgb,vec3(2.2))*cahaya;if(songsang>.5)k=balikACES(min(k*.96,vec3(.86)))/dedah*.6;gl_FragColor=vec4(k,smoothstep(.3,.8,c.a)*(hantu>0.?hantu:1.));
   #include <colorspace_fragment>
   #include <fog_fragment>
 }`;
@@ -123,7 +129,7 @@ const FB = `#include <packing>
 ${PW_}void main(){${POTONG}${AMBIL}if(c.a<.5)discard;gl_FragColor=packDepthToRGBA(gl_FragCoord.z);}`;
 const SQM = { value: 0 }, CAHAYA_W = { value: new T.Color(1, 1, 1) };
 function bahanW(c, L) { const k = kainT(c), j = c.jubah, n = v => ({ value: v }), u = { ...T.UniformsUtils.clone(T.UniformsLib.fog), map: n(k.t), vw: n(0), sel: n(0), gs: n(LANGKAH[c.id] && !LANGKAH[c.id].a ? 0 : 1), dir: n(L.s), kd: n(j ? 2 : LABUH.has(c.id) ? 2 : SARUNG.has(c.id) ? 1 : 0), asp: n(L.w / HT), wh: n(TINGGI_W * (LANGKAH[c.id] ? 1.028 : 1)), cut: n(new T.Vector4()), arm: n(new T.Vector4()), gL: n(new Float32Array(24)), gR: n(new Float32Array(24)), mt1: n(new T.Vector4(...L.mata[0])), mt2: n(new T.Vector4(...L.mata[1])), kulit: n(new T.Vector3(...L.kulit.map(v => v / 255))), cahaya: CAHAYA_W, sudutQ: n(0), songsang: n(0), dedah: n(1) }; for (const q of ['am', 'rn', 'ph', 'br', 'balik', 'tb', 'th', 'ddk', 'kyh', 'ang1', 'ang2', 'bk1', 'bk2', 'lmb', 'condong', 'tdk', 'cdg', 'kelip', 'hantu']) u[q] = n(0);
-  const m = new T.ShaderMaterial({ uniforms: u, vertexShader: '#include <common>\n#include <fog_pars_vertex>\n' + VW, fragmentShader: FW, transparent: true, side: T.DoubleSide, fog: true, toneMapped: false }), d = new T.ShaderMaterial({ uniforms: { ...u, sudutQ: SQM }, vertexShader: '#include <common>\n#include <fog_pars_vertex>\n' + VW, fragmentShader: FB, side: T.DoubleSide }); return { m, d, u, k }; }
+  const m = new T.ShaderMaterial({ uniforms: u, defines: c.jp ? { JP: 1 } : {}, vertexShader: '#include <common>\n#include <fog_pars_vertex>\n' + VW, fragmentShader: FW, transparent: true, side: T.DoubleSide, fog: true, toneMapped: false }), d = new T.ShaderMaterial({ uniforms: { ...u, sudutQ: SQM }, vertexShader: '#include <common>\n#include <fog_pars_vertex>\n' + VW, fragmentShader: FB, side: T.DoubleSide }); return { m, d, u, k }; }
 function paparW(u, c, L, sel) { const S_ = SENDI[c.id], f = S_[sel === 2 ? 2 : 0], s = S_[1], kd = u.kd.value, bh = kd > 1 ? c.jubah ? .085 : f[0] : f[0]; u.vw.value = u.sel.value = sel; const g = LENGAN[c.id], bahu = g[0];
   if (sel === 1) { u.cut.value.set(kd ? bh : .165, .5, kd > 1 ? s[0] : s[2], kd > 1 ? s[1] : s[3]); u.arm.value.set((s[4] + s[5]) / 2 - L.s * .035, 0, f[2], bahu); } else { u.cut.value.set(bh, f[1], f[5], f[6]); u.arm.value.set(f[3], f[4], f[2], bahu); } { const e = sel === 2 ? 2 : 0; u.gL.value.set(g[1 + e]); u.gR.value.set(g[2 + e]);
     if (c.jubah && LELAKI.has(c.id)) { const t = (f[3] + f[4]) / 2, l = (f[4] - f[3] - .07) / 2; for (let i = 0; i < 24; i++) { const y = f[2] - .045 + (bahu - f[2] + .045) * i / 23; if (y > .385) break; const z = l * (.8 + .22 * Math.min(1, (.37 - y) / .28)) + .024; u.gL.value[i] = Math.min(u.gL.value[i], t - z); u.gR.value[i] = Math.max(u.gR.value[i], t + z); } } } }
@@ -254,7 +260,13 @@ void main(){if(v.y<ddk*.262)discard;gx=dFdx(v)*vec2(.125,.14894);gy=dFdy(v)*vec2
   #define PA_ lcA
   #define PB_ lcB
 #endif
-  vec4 c=satu(SA_,PA_);if(campur>.01)c=mix(c,satu(sB,PB_),campur);if(c.a<.3)discard;c.rgb/=c.a;vec3 k=pow(c.rgb,vec3(2.2))*cahaya;if(songsang>.5)k=balikACES(min(k*.96,vec3(.86)))/dedah*.6;gl_FragColor=vec4(k,smoothstep(.3,.8,c.a)*pudar);
+  vec4 c=satu(SA_,PA_);if(campur>.01)c=mix(c,satu(sB,PB_),campur);if(c.a<.3)discard;c.rgb/=c.a;
+#ifdef JP
+  {float l=dot(c.rgb,vec3(.3,.59,.11)),f=smoothstep(.02,.06,c.b-c.r)*smoothstep(.13,.19,l)*(1.-smoothstep(.5,.62,l));c.rgb=mix(c.rgb,vec3(.955,.965,.985)*mix(.66,1.,smoothstep(.15,.27,l)),f);
+  f=smoothstep(.13,.09,c.r-c.g)*smoothstep(.07,.12,c.r-c.b)*smoothstep(.3,.45,l);c.rgb=mix(c.rgb,vec3(.93,.94,.96)*min(1.,.45+l*.62),f);
+  if(v.y>.78){f=smoothstep(.16,.28,c.r-c.g)*(1.-smoothstep(.3,.42,c.g));c.rgb=mix(c.rgb,vec3(.955,.965,.985)*mix(.72,1.,smoothstep(.3,.72,c.r)),f);}}
+#endif
+vec3 k=pow(c.rgb,vec3(2.2))*cahaya;if(songsang>.5)k=balikACES(min(k*.96,vec3(.86)))/dedah*.6;gl_FragColor=vec4(k,smoothstep(.3,.8,c.a)*pudar);
   #include <colorspace_fragment>
   #include <fog_fragment>
 }`;
@@ -276,7 +288,7 @@ const LCN = {11:[600,469,56,508,596,469,52,504,592,471,56,504,592,469,56,500,592
 const sragU = c => c.sg ? { cH: { value: w4(c.h) }, jH: { value: new T.Vector2(...(c.jh || [0, .017])) }, petak: { value: c.pt || 0 }, lcn: { value: c.lc || 0 }, tk: { value: c.lb || 1 }, lcA: { value: new T.Vector4() }, lcB: { value: new T.Vector4() } } : {};
 const w4 = v => { if (v == null) return new T.Vector4(0, 0, 0, 0); const c = rgb(v); return new T.Vector4(c[0] / 255, c[1] / 255, c[2] / 255, 1); };
 function bahanL(c) { const K_ = LANGKAH[c.id], L = LUKISAN[c.id], h = helaiT(c.id, c.km), n = v => ({ value: v }), j = RUJ[c.id] || RUJ[11], V4 = () => new T.Vector4(0, 0, 0, 0), u = { ...T.UniformsUtils.clone(T.UniformsLib.fog), map: n(h[0]), tpg: n(h[1]), yn: n(K_.y), asp: n(HX[2] / HX[3]), wh: n(TINGGI_W * 1.028), sA: n(V4()), sB: n(V4()), mt1: n(V4()), mt2: n(V4()), cT: n(w4(c.t)), cB: n(w4(c.b)), cK: n(w4(c.k)), cL: n(w4(c.l)), cS: n(w4(c.s)), cA: n(w4(c.ap)), cI: n(w4(c.tali)), ruj: n(new T.Vector4(j[2], j[3], 0, 0)), kulit: n(new T.Vector3(...L.kulit.map(v => v / 255))), tgh: n(new T.Vector3(...(TGH[c.id] || TGH[11]))), cahaya: CAHAYA_W, lel: n(+(c.id > 11)), corak: n(c.corak || 0), kot: n(+!!c.kot), pudar: n(1), dedah: n(1), ...sragU(c) }; for (const q of ['sudutQ', 'tb', 'th', 'condong', 'cdg', 'am', 'rn', 'ph', 'br', 'hdp', 'campur', 'songsang', 'kelip', 'ddk', 'trn', 'tdk']) u[q] = n(0);
-  const vs = '#include <common>\n#include <fog_pars_vertex>\n' + VL, m = new T.ShaderMaterial({ uniforms: u, defines: c.sg ? { SERAGAM: 1 } : {}, vertexShader: vs, fragmentShader: FL, transparent: true, side: T.DoubleSide, fog: true, toneMapped: false }), ud = { ...u, sA: n(V4()), sudutQ: n(0), tb: n(0), th: n(0), hdp: n(0) }; return { m, u, ud, d: new T.ShaderMaterial({ uniforms: ud, vertexShader: vs, fragmentShader: FLB, side: T.DoubleSide }) }; }
+  const vs = '#include <common>\n#include <fog_pars_vertex>\n' + VL, m = new T.ShaderMaterial({ uniforms: u, defines: c.sg ? { SERAGAM: 1 } : c.jp ? { JP: 1 } : {}, vertexShader: vs, fragmentShader: FL, transparent: true, side: T.DoubleSide, fog: true, toneMapped: false }), ud = { ...u, sA: n(V4()), sudutQ: n(0), tb: n(0), th: n(0), hdp: n(0) }; return { m, u, ud, d: new T.ShaderMaterial({ uniforms: ud, vertexShader: vs, fragmentShader: FLB, side: T.DoubleSide }) }; }
 // bingkai ikut rentak langkah: lukisan asal memegang masa paling lama, bingkai perantaraan melicinkannya
 const bingkaiL = f => { const s = (f / 6.28318 % 1 + 1) % 1 * 4, i = Math.floor(s), t = s - i; return (i * 3 + (t < .14 ? 0 : t < .5 ? 1 : t < .86 ? 2 : 3)) % 12; };
 // graduan: 0 menghulur dua tangan, 1 menatang trofi. Sel tambahan pada helaian (10-15); Azhar memegang trofi dengan lukisan berdiri asalnya
@@ -336,7 +348,7 @@ function insan(c0) {
   { const s = new T.Mesh(bayangG, BYG); s.position.y = .07; o.add(s); }
   const j = (p, x, y, z) => { const g = new T.Group(); g.position.set(x, y, z); p.add(g); return g; }, bd = j(o, 0, .5, 0), tg = j(o, -.42, 1.3, .12);
   const q = { ...b, o, c, L, ca: null, x: 0, z: 0 }; if (LANGKAH[c.id]) { const l = q.l = { ...bahanL(c), n: null, pd: 0, bk: -1 }; l.o = new T.Mesh(GEO_L, l.m); l.o.customDepthMaterial = l.d; l.o.castShadow = true; l.o.renderOrder = 1; l.o.onBeforeRender = sebelumL(q); l.o.onBeforeShadow = bayangL(q); o.add(l.o); pilihL(q, !c.jubah && !!HELAI[c.id]); } m.onBeforeRender = sebelumW(q); m.onBeforeShadow = bayangW(q); paparW(b.u, c, L, 0);
-  { const hu = { ...b.u, hantu: { value: 1 } }; for (const z of BEDA) { const v = b.u[z].value; hu[z] = { value: v.isVector4 ? v.clone() : v.length ? v.slice() : v }; } const h = new T.Mesh(GEO_W, new T.ShaderMaterial({ uniforms: hu, vertexShader: b.m.vertexShader, fragmentShader: b.m.fragmentShader, transparent: true, depthWrite: false, side: T.DoubleSide, fog: true, toneMapped: false })); h.renderOrder = 2; h.visible = false; h.onBeforeRender = () => { h.material.uniformsNeedUpdate = true; }; o.add(h); q.h = h; q.hu = hu; q.pd = 0; }
+  { const hu = { ...b.u, hantu: { value: 1 } }; for (const z of BEDA) { const v = b.u[z].value; hu[z] = { value: v.isVector4 ? v.clone() : v.length ? v.slice() : v }; } const h = new T.Mesh(GEO_W, new T.ShaderMaterial({ uniforms: hu, defines: b.m.defines, vertexShader: b.m.vertexShader, fragmentShader: b.m.fragmentShader, transparent: true, depthWrite: false, side: T.DoubleSide, fog: true, toneMapped: false })); h.renderOrder = 2; h.visible = false; h.onBeforeRender = () => { h.material.uniformsNeedUpdate = true; }; o.add(h); q.h = h; q.hu = hu; q.pd = 0; }
   o.userData = { q, c: c0, bd, siku: [tg], w: !LELAKI.has(c.id), mesh: m, f: Math.random() * 6, k: 1 + Math.random() * 4, t: Math.random() * 9, v: 0, av: 0, am: 0, lt: 0, lk: 0, tl: 0, l1: 0, l2: 0, dd: 0 }; return o;
 }
 // lukisan melangkah untuk berdiri dan berjalan; lukisan bersendi hanya apabila duduk, mengangkat tangan, berjubah atau bertopi keledar

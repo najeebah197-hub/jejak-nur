@@ -43,7 +43,7 @@ function statusT() { const e = $('#talian'); if (!GAS) return; const n = tunggak
 // ---------- soalan terkini daripada guru ----------
 async function ambilSoalan() { if (!GAS) return; try { const r = await fetch(GAS + '?action=soalan'), j = await r.json(); if (j.success && j.data && j.versi !== ST.baca('jejaknur-soalan')?.versi) { ST.tulis('jejaknur-soalan', { versi: j.versi, data: j.data }); gunaData(j.data); } } catch {} }
 // ---------- rakan: jejak kedudukan setiap saat, dihantar setiap beberapa saat, dimainkan semula dengan licin ----------
-let jejak = [], jt = 0, segT, salamKe = 0; const zonR = () => trip ? 98 : P.kelas != null ? 200 + P.kelas : P.z > 300 ? (namaR() === 'jame' ? 97 : 99) : zonNo();
+let jejak = [], jt = 0, segT, salamKe = 0; const zonR = () => trip ? 98 : P.kelas != null ? 200 + P.kelas : P.z > 300 ? { jame: 97, bkis: 96 }[namaR()] || 99 : zonNo();
 function rekodJejak(dt) { if (!TL.sah || (jt += dt) < 1) return; jt = 0; jejak.push([zonR(), +P.x.toFixed(1), +P.z.toFixed(1), +P.r.toFixed(2), P.mode === 'perahu' ? 1 : 0, +P.h.toFixed(1)]); if (jejak.length > 8) jejak.shift(); }
 async function segerak() {
   clearTimeout(segT); if (!TL.sah) return; let jeda = 8000;
@@ -71,7 +71,7 @@ function lukisRakan(dt) {
 }
 // ---------- sembang ----------
 const FRASA = ["Assalamu'alaikum!", "Wa'alaikumussalam!", 'Jom ke sini!', 'Tunggu saya!', 'Hebat, tahniah!', 'Boleh beri petunjuk?', 'Jazakallahu khairan', 'Jumpa lagi!'];
-const namaZon = z => z === 98 ? tr('dalam perjalanan') : z >= 200 ? tr('kelas {0}', UNI[z - 200] ? namaU(UNI[z - 200]) : '') : z === 97 ? tr("Masjid Jame' 'Asr") : z === 99 ? tr('Masjid') : z < NU ? tr(DATA.sekolah.find(s => s.id === ZS[z])?.tempat || '') : UNI[z - NU] ? namaU(UNI[z - NU]) : '';
+const namaZon = z => z === 98 ? tr('dalam perjalanan') : z >= 200 ? tr('kelas {0}', UNI[z - 200] ? namaU(UNI[z - 200]) : '') : z === 96 ? tr('Balai Khazanah Islam') : z === 97 ? tr("Masjid Jame' 'Asr") : z === 99 ? tr('Masjid') : z < NU ? tr(DATA.sekolah.find(s => s.id === ZS[z])?.tempat || '') : UNI[z - NU] ? namaU(UNI[z - NU]) : '';
 function lukisSembang() {
   if (!GAS) return; const b = $('#sem'); b.hidden = false; b.lastElementChild.hidden = !TL.baru; b.lastElementChild.textContent = TL.baru > 99 ? '99+' : TL.baru || ''; b.setAttribute('aria-label', TL.baru ? tr('Sembang ({0})', TL.baru) : tr('Sembang')); if (!$('#sembang').open) return;
   jamT(); const n = TL.rakan.size, bebas = TL.mod === 'bebas'; $('#rakan').textContent = n ? tr('{0} rakan dalam talian', n) : tr('Belum ada rakan lain yang sedang bermain.');
